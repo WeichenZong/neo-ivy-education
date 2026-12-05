@@ -54,7 +54,9 @@
     {
       "format": "Tutorat individuel et cours en petits groupes",
       "directions": "Itinéraire dans Google Maps",
-      "map": "Emplacement du centre à Pointe-Claire"
+      "map": "Emplacement du centre à Pointe-Claire",
+      "wechatTitle": "Nous joindre sur WeChat",
+      "wechatHelp": "Scannez le code avec WeChat ou ouvrez-le et enregistrez-le pour le lire depuis vos photos."
     }
   ],
   "en": [
@@ -112,7 +114,9 @@
     {
       "format": "One-on-one tutoring and small-group classes",
       "directions": "Get directions in Google Maps",
-      "map": "Location of our Pointe-Claire tutoring centre"
+      "map": "Location of our Pointe-Claire tutoring centre",
+      "wechatTitle": "Contact us on WeChat",
+      "wechatHelp": "Scan with WeChat, or open and save the QR code to scan it from your photos."
     }
   ],
   "zh": [
@@ -170,7 +174,9 @@
     {
       "format": "一对一授课 · 小班授课",
       "directions": "在 Google 地图中导航",
-      "map": "Pointe-Claire 教室位置"
+      "map": "Pointe-Claire 教室位置",
+      "wechatTitle": "微信咨询",
+      "wechatHelp": "用微信扫一扫，或点开二维码保存到手机后识别。"
     }
   ]
 }

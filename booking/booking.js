@@ -5,14 +5,14 @@ const copy = {
 };
 let savedLanguage;
 try { savedLanguage = localStorage.getItem('neo-language'); } catch {}
-const language = [new URLSearchParams(location.search).get('lang'), savedLanguage,
+const language = [document.body.dataset.language, new URLSearchParams(location.search).get('lang'), savedLanguage,
   ...navigator.languages.map(tag => tag.split('-')[0])].find(tag => Object.hasOwn(copy, tag)) || 'fr';
 const [title, hours, openCalendar] = copy[language];
 document.documentElement.lang = language;
 document.title = title + ' · Neo-IVY Education';
 document.querySelector('h1').textContent = title;
 document.querySelector('#hours').textContent = hours;
-document.querySelector('#home').href = '../' + language + '/';
+if (!document.body.dataset.language) document.querySelector('#home').href = '../' + language + '/';
 const link = document.querySelector('#open-calendar');
 const url = new URL(link.href);
 url.searchParams.set('hl', language === 'zh' ? 'zh_CN' : language);

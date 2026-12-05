@@ -1,0 +1,17 @@
+# Neo-IVY Education 官网
+
+直接发布仓库根目录即可。访问者的浏览器只需要 HTML、CSS 和 JavaScript。
+
+## 预览与维护
+
+在仓库根目录运行 `python -m http.server 8000`，打开 http://localhost:8000/。三语入口分别为 `fr/`、`en/` 和 `zh/`。直接打开对应的 index.html 也可查看内容。
+
+三语文案位于 content.json，每种语言以相同顺序保存各区块的标题、说明及问答。电话和邮箱位于 contact.json，已获机构确认。布局模板在 build.mjs，样式在 site.css。当前首页使用内嵌的函数图示，替换为获授权的教学照片时可将文件放在 images/。修改内容、联系方式或 CNAME 后，在根目录运行 `node build.mjs`，将生成的四份 HTML、sitemap.xml 和 robots.txt 一起提交。
+
+## GitHub Pages 与域名
+
+将文件推送到目标仓库，在 Settings → Pages 选择从包含这些文件的分支及根目录发布。自定义域名填 www.neoivyedu.com。DNS 服务商处将 www 的 CNAME 指向仓库所有者的 GitHub Pages 主机名（形如 OWNER.github.io，不带仓库路径）。若也使用裸域，按 GitHub Pages 的裸域配置说明设置记录。DNS 生效并完成证书签发后启用 HTTPS。
+
+## Google 抓取
+
+正式网址使用 https://www.neoivyedu.com/ 。各语言页包含静态正文、自指 canonical、双向 hreflang 和机构结构化数据。通用入口作为 x-default。上线后在 Google Search Console 验证域名所有权，提交 https://www.neoivyedu.com/sitemap.xml ，并用网址检查工具查看三种语言页面的抓取情况。

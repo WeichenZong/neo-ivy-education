@@ -1,7 +1,7 @@
 const copy = {
-  fr: ['Rendez-vous', '30 minutes · Heure de Montréal · Du lundi au vendredi de 16 h à 21 h, samedi et dimanche de 9 h à 17 h.', 'Ouvrir le calendrier'],
-  en: ['Book an appointment', '30 minutes · Montréal time · Monday to Friday, 4–9 pm. Saturday and Sunday, 9 am–5 pm.', 'Open booking calendar'],
-  zh: ['预约咨询', '每次 30 分钟，按蒙特利尔时间。周一至周五 16:00–21:00，周六、周日 09:00–17:00。', '打开预约日历']
+  fr: ['Consultation gratuite de 30 minutes', 'Heure de Montréal · Du lundi au vendredi de 16 h à 21 h, samedi et dimanche de 9 h à 17 h.', 'Ouvrir le calendrier'],
+  en: ['Free 30-minute consultation', 'Montréal time · Monday to Friday, 4–9 pm. Saturday and Sunday, 9 am–5 pm.', 'Open booking calendar'],
+  zh: ['30 分钟免费咨询', '按蒙特利尔时间。周一至周五 16:00–21:00，周六、周日 09:00–17:00。', '打开预约日历']
 };
 let savedLanguage;
 try { savedLanguage = localStorage.getItem('neo-language'); } catch {}

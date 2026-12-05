@@ -17,3 +17,21 @@
 .wechat>a{display:block;width:fit-content;max-width:100%;margin:auto}
 .wechat p{margin:1rem 0 0;font-size:.92rem}
 @media(max-width:680px){.contact-grid{grid-template-areas:"details" "wechat";grid-template-columns:minmax(0,1fr);gap:1.5rem}.contact-list>div{grid-template-columns:1fr;gap:.15rem}.wechat{justify-self:stretch}.wechat p{margin-inline:auto;max-width:36ch}}
+
+/* Phones keep the native dial link. A desktop click brings the number into view. */
+.btn.call-dial { display: none; }
+#contact-phone { scroll-margin-block-start: clamp(6rem, 25vh, 14rem); }
+#contact-phone:target {
+  background: #fff0bc;
+  color: #142947;
+  outline: 4px solid #fff0bc;
+  border-radius: .15rem;
+}
+@media (max-width: 650px), (hover: none) and (pointer: coarse) {
+  .btn.call-contact { display: none; }
+  .btn.call-dial { display: inline-flex; }
+  .actions > .call-contact:first-child + .call-dial, .mobile > .call-dial {
+    background: #193453;
+    color: white;
+  }
+}

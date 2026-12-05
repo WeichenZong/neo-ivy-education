@@ -34,7 +34,9 @@ for(const path of urls){
  const destination=encodeURIComponent(config.address);
  const title=d[1]+' | Neo-IVY Education';
  const links=entries.map(([id,v])=>`<a data-lang="${id}" lang="${v[0]}" hreflang="${v[0]}" href="${pre}${id}/" ${id===k?'aria-current="true"':''}>${names[id]}</a>`).join('');
- const buttons=[d[6],d[7]].map((s,i)=>`<a class="btn" href="${config.confirmed?(i?'mailto:'+config.email+'?subject='+encodeURIComponent(d[1]):'tel:'+config.phone):'#contact'}">${s}</a>`).join('');
+ const buttons = config.confirmed
+   ? `<a class="btn call-contact" href="#contact-phone">${d[6]}</a><a class="btn call-dial" href="tel:${config.phone}">${d[6]}</a><a class="btn" href="mailto:${config.email}?subject=${encodeURIComponent(d[1])}">${d[7]}</a>`
+   : [d[6],d[7]].map(label => `<a class="btn" href="#contact">${label}</a>`).join('');
  const bookingLink = `<a class="btn" href="${pre}${k}/booking/">${{fr:"Réserver ma consultation gratuite",en:"Book a free consultation",zh:"预约免费咨询"}[k]}</a>`;
  const cards=rows=>rows.map(([title,body])=>`<article class="item"><h3>${title}</h3><p>${body}</p></article>`).join('');
  const contactSection=`<section class="dark" id="contact" aria-labelledby="contact-heading">
@@ -43,7 +45,7 @@ for(const path of urls){
     <div>
       <h2 id="contact-heading">${d[10]}</h2>
       <dl class="contact-list">
-        ${config.confirmed ? `<div><dt>${labels.phone}</dt><dd><a href="tel:${config.phone}">${config.phone.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, '+1 $1-$2-$3')}</a></dd></div>
+        ${config.confirmed ? `<div><dt>${labels.phone}</dt><dd><a id="contact-phone" href="tel:${config.phone}">${config.phone.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, '+1 $1-$2-$3')}</a></dd></div>
         <div><dt>${labels.email}</dt><dd><a href="mailto:${config.email}">${config.email}</a></dd></div>` : ''}
         <div><dt>${labels.address}</dt><dd><address>${config.address}</address><a class="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=${destination}">${directions}</a></dd></div>
       </dl>

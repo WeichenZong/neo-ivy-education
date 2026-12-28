@@ -13,8 +13,14 @@ const portalText = {
   en: ['School portal', 'Open school portal', 'Add to Home Screen', 'Students, parents and teachers can check schedules and class reminders here.'],
   fr: ['Portail scolaire', 'Accéder au portail scolaire', 'Ajouter à l’écran d’accueil', 'Élèves, parents et enseignants peuvent consulter les horaires et les rappels de cours.']
 };
+const testingURL = 'https://neo-ivy-testing.pages.dev/';
+const testingText = {
+  fr: ['Évaluations', 'Commencer une évaluation'],
+  en: ['Assessments', 'Start an assessment'],
+  zh: ['入学测评', '开始入学测评']
+};
 function portalTab(k, prefix, active = false) {
-  return `<a class="portal-tab" href="${prefix}portal/"${active ? ' aria-current="page"' : ''}>${portalText[k][0]}</a>`;
+  return `<a class="portal-tab assessment-tab" href="${testingURL}">${testingText[k][0]}</a><a class="portal-tab" href="${prefix}portal/"${active ? ' aria-current="page"' : ''}>${portalText[k][0]}</a>`;
 }
 function portal(k) {
   const [label, enter, install, intro] = portalText[k];
@@ -25,6 +31,7 @@ function portal(k) {
     <div class="actions">
       <a class="btn" href="https://system.neoivyedu.com/">${enter}</a>
       <a class="btn" href="https://system.neoivyedu.com/?install=${k}">${install}</a>
+      <a class="btn" href="${testingURL}">${testingText[k][1]}</a>
     </div>
   </div>`;
 }

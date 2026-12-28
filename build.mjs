@@ -13,7 +13,7 @@ const portalText = {
   en: ['School portal', 'Open school portal', 'Add to Home Screen', 'Students, parents and teachers can check schedules and class reminders here.'],
   fr: ['Portail scolaire', 'Accéder au portail scolaire', 'Ajouter à l’écran d’accueil', 'Élèves, parents et enseignants peuvent consulter les horaires et les rappels de cours.']
 };
-const testingURL = 'https://neo-ivy-testing.pages.dev/';
+const testingURL = 'https://testing.neoivyedu.com/my-tests';
 const testingText = {
   fr: ['Évaluations', 'Commencer une évaluation'],
   en: ['Assessments', 'Start an assessment'],

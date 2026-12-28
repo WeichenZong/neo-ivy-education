@@ -2,11 +2,15 @@
 
 直接发布仓库根目录即可。访问者的浏览器只需要 HTML、CSS 和 JavaScript。
 
+## 长期维护目标
+
+每次官网更新都要自动完成 GitHub 同步和上线核验。将本次全部相关改动提交到 `Main`，推送触发 GitHub Pages 发布后，核对正式页面与远端提交，确认没有漏掉文件。跨站改动分别在对应仓库同步。具体步骤见[开发指引](AGENTS.md)。
+
 ## 预览与维护
 
 在仓库根目录运行 `python -m http.server 8000`，打开 http://localhost:8000/。三语入口分别为 `fr/`、`en/` 和 `zh/`。直接打开对应的 index.html 也可查看内容。
 
-三语文案位于 content.json，每种语言以相同顺序保存各区块的标题、说明及问答。电话和邮箱位于 contact.json，已获机构确认。布局模板在 build.mjs，样式在 site.css。当前首页使用内嵌的函数图示，替换为获授权的教学照片时可将文件放在 images/。修改内容、联系方式或 CNAME 后，在根目录运行 `node build.mjs`，将生成的四份 HTML、sitemap.xml 和 robots.txt 一起提交。
+三语文案位于 content.json，每种语言以相同顺序保存各区块的标题、说明及问答。电话和邮箱位于 contact.json，已获机构确认。布局模板在 build.mjs，样式在 site.css。当前首页使用内嵌的函数图示，替换为获授权的教学照片时可将文件放在 images/。修改内容、联系方式或 CNAME 后，在根目录运行 `node build.mjs`，将生成的全部 HTML、sitemap.xml 和 robots.txt 一起提交。
 
 ## GitHub Pages 与域名
 

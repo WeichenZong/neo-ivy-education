@@ -35,3 +35,10 @@
     color: white;
   }
 }
+.portal{display:flex;align-items:flex-start;flex-wrap:wrap;gap:.25rem 1.25rem;padding:1rem 0;border-bottom:1px solid #cbd1d6}
+.portal .btn{gap:.65rem;padding:.55rem 1rem}
+.portal details{padding:0;border:0;font-size:.95rem}
+.portal summary{padding:.7rem 0;color:#193453}
+.portal summary:hover{text-decoration:underline}
+.portal p{margin:.5rem 0}
+@media(max-width:850px){.portal{justify-content:center}.portal summary{text-align:center}}

@@ -12,6 +12,12 @@
 
 三语文案位于 content.json，每种语言以相同顺序保存各区块的标题、说明及问答。电话和邮箱位于 contact.json，已获机构确认。布局模板在 build.mjs，样式在 site.css。当前首页使用内嵌的函数图示，替换为获授权的教学照片时可将文件放在 images/。修改内容、联系方式或 CNAME 后，在根目录运行 `node build.mjs`，将生成的全部 HTML、sitemap.xml 和 robots.txt 一起提交。
 
+## 免费咨询预约
+
+首页、导航和联系页的预约按钮直达教务预约页，保留当前语种。Google 地图上的预约按钮已连接 [通用预约页](https://www.neoivyedu.com/booking)，请保留该地址和三语旧地址。通用地址依次按指定语言、官网偏好、浏览器语言选择语种。此入口默认标为地图，直接访问该旧网址也会计入。可约时段和预约记录由教务系统统一管理。
+
+运行 `node build.mjs` 和 `node check-consultations.mjs`，上线后从地图和三个首页实际打开预约页。仅在本地测试写入和取消。
+
 ## GitHub Pages 与域名
 
 将文件推送到目标仓库，在 Settings → Pages 选择从包含这些文件的分支及根目录发布。自定义域名填 www.neoivyedu.com。DNS 服务商处将 www 的 CNAME 指向仓库所有者的 GitHub Pages 主机名（形如 OWNER.github.io，不带仓库路径）。若也使用裸域，按 GitHub Pages 的裸域配置说明设置记录。DNS 生效并完成证书签发后启用 HTTPS。

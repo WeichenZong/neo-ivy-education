@@ -6,7 +6,7 @@ const copy = {
 let savedLanguage;
 try { savedLanguage = localStorage.getItem('neo-language'); } catch {}
 const language = [document.body.dataset.language, new URLSearchParams(location.search).get('lang'), savedLanguage,
-  ...navigator.languages.map(tag => tag.split('-')[0])].find(tag => Object.hasOwn(copy, tag)) || 'fr';
+  ...(navigator.languages || [navigator.language]).map(tag => tag.split('-')[0])].find(tag => Object.hasOwn(copy, tag)) || 'fr';
 const [title, hours, openCalendar] = copy[language];
 document.documentElement.lang = language;
 document.title = title + ' · Neo-IVY Education';
@@ -15,11 +15,10 @@ document.querySelector('#hours').textContent = hours;
 if (!document.body.dataset.language) document.querySelector('#home').href = '../' + language + '/';
 const link = document.querySelector('#open-calendar');
 const url = new URL(link.href);
-url.searchParams.set('hl', language === 'zh' ? 'zh_CN' : language);
+url.searchParams.set('lang', language);
+// The public Google Maps action uses /booking without any query string.
+const channel = new URLSearchParams(location.search).get('from');
+url.searchParams.set('from', channel === 'maps' || (!channel && !document.body.dataset.language) ? 'maps' : 'website');
 link.href = url.href;
 link.textContent = openCalendar;
-url.searchParams.set('gv', 'true');
-const frame = document.createElement('iframe');
-frame.title = title;
-frame.src = url.href;
-document.querySelector('#calendar').append(frame);
+location.replace(url.href);

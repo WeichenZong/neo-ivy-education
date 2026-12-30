@@ -12,6 +12,10 @@
 
 三语文案位于 content.json，每种语言以相同顺序保存各区块的标题、说明及问答。电话和邮箱位于 contact.json，已获机构确认。布局模板在 build.mjs，样式在 site.css。当前首页使用内嵌的函数图示，替换为获授权的教学照片时可将文件放在 images/。修改内容、联系方式或 CNAME 后，在根目录运行 `node build.mjs`，将生成的全部 HTML、sitemap.xml 和 robots.txt 一起提交。
 
+## 校务系统安装入口
+
+三语 `portal/` 页面通过 `portal.js` 在 Windows 显示桌面安装入口，手机沿用主屏幕安装说明。点击后转到教务域的同语言安装页。Windows 自启动由 Edge 确认，管理员和排课员可在教务账号设置启用 Windows Hello。官网不处理登录凭据。入口或脚本改动后运行 `node build.mjs` 和 `node check-consultations.mjs`，复查三语桌面与手机页面。
+
 ## 免费电话咨询
 
 首页、联系页和导航使用官网自己的三语预约页。Google 地图的预约按钮连接 [通用入口](https://www.neoivyedu.com/booking)，保留这个地址。选时、提交、确认、私人链接和隐私说明均在 www 完成。通用地址默认按地图入口计，旧收藏夹也可能使用此入口。

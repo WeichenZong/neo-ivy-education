@@ -22,6 +22,18 @@ for(const lang of languages){
     assert(html.includes(`href="/${lang}/booking/"`))
     if(section==='booking/')assert(html.includes('id="calendar"') && html.includes('/booking/booking.js?v='))
     if(section!=='portal/')assert(!html.includes('system.neoivyedu.com'))
+    if(section==='portal/'){
+      assert(html.includes('href="https://system.neoivyedu.com/?install='+lang+'"'))
+      assert(html.includes('src="/portal.js?v=') && html.includes('Windows Hello'))
+      for(const userAgent of ['Windows NT 10.0; Win64','iPhone','Linux; Android 15','Windows Phone 10.0; Windows NT']){
+        const info={hidden:true}
+        const link={textContent:'mobile',dataset:{windows:html.match(/data-windows="([^"]+)"/)[1]},setAttribute(){}}
+        runInNewContext(read('portal.js'),{document:{querySelector:()=>link,getElementById:()=>info},navigator:{userAgent}})
+        const windows=userAgent.startsWith('Windows NT')
+        assert.equal(info.hidden,!windows)
+        assert.equal(link.textContent.includes('Windows'),windows)
+      }
+    }
     assert(!/calendar\.google\.com|system\.neoivyedu\.com\/consult/.test(html))
     for(const link of html.matchAll(/(?:href|src)="\/([^"#?]*)/g)){
       const target=link[1]

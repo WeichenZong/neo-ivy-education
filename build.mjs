@@ -13,6 +13,11 @@ const portalText = {
   fr: ['Portail scolaire', 'Accéder au portail scolaire', 'Ajouter à l’écran d’accueil', 'Élèves, parents et enseignants peuvent consulter les horaires et les rappels de cours.']
 };
 const testingURL = 'https://testing.neoivyedu.com/my-tests';
+const pcText = {
+  zh: ['安装 Windows 应用', '用 Edge 安装后，可选择登录 Windows 时自动启动。管理员和排课员可在个人电脑上启用 Windows Hello 快捷登录。'],
+  en: ['Install the Windows app', 'Install with Edge and choose whether to start the app when you sign in to Windows. Administrators and schedulers can enable Windows Hello on a private PC.'],
+  fr: ['Installer l’application Windows', 'Installez le portail avec Edge et choisissez le démarrage automatique à la connexion Windows. Les administrateurs et responsables des horaires peuvent activer Windows Hello sur leur ordinateur personnel.']
+};
 const testingText = {
   fr: ['Évaluations', 'Commencer une évaluation'],
   en: ['Assessments', 'Start an assessment'],
@@ -23,15 +28,18 @@ function portalTab(k, prefix, active = false) {
 }
 function portal(k) {
   const [label, enter, install, intro] = portalText[k];
+  const [windows, note] = pcText[k];
   return `<div class="wrap section portal">
     <p class="eyebrow">NÉO-IVY Education</p>
     <h1>${label}</h1>
     <p>${intro}</p>
     <div class="actions">
       <a class="btn" href="https://system.neoivyedu.com/">${enter}</a>
-      <a class="btn" href="https://system.neoivyedu.com/?install=${k}">${install}</a>
+      <a class="btn" data-windows="${windows}" href="https://system.neoivyedu.com/?install=${k}">${install}</a>
       <a class="btn" href="${testingURL}">${testingText[k][1]}</a>
     </div>
+    <p hidden id="windows-info" style="margin: 24px auto 0; max-width: 64ch; font-size: 15px; line-height: 1.6; text-wrap: balance">${note}</p>
+    <script src="/portal.js?v=${version('portal.js')}" defer></script>
   </div>`;
 }
 const sectionNames = {

@@ -1,1 +1,25 @@
-iframe{display:block;width:100%;height:780px;border:0;background:white;border-radius:.5rem}
+.booking{grid-template-columns: .86fr 1.14fr;gap:clamp(42px,6.5vw,105px);align-items:start;min-height:72vh;padding-block:clamp(52px,7.5vw,108px)}
+.intro{padding-top:15px}.intro h1{font-size:clamp(40px,4.5vw,62px);margin:0 0 22px}.intro p:not(.eyebrow){font-size:17px;max-width:46ch}.intro .hours{font-size:15px!important;margin:24px 0;line-height:1.7}
+.questions{font-weight:650}.booking>div{min-width:0}
+.calendar{padding:clamp(24px,3vw,40px);border-radius:22px;border:1px solid var(--line);background:var(--card);box-shadow:0 15px 50px #172f5009;scroll-margin:95px 0 15px;min-height:220px}
+.calendar h2{font-weight:650;letter-spacing:-.02em;margin-bottom:5px;font-size:25px;font-family:inherit;line-height:1.3}
+.calendar button:not(.primary),.calendar input{border:1px solid #cbd4de;background:white;border-radius:9px;min-width:0;min-height:46px;padding:8px 14px;font-size:16px}
+.calendar button{font-weight:600;touch-action:manipulation}
+.calendar .dates,.calendar .times,.fields{display:grid;gap:9px;margin-top:22px}
+.calendar .dates{grid-template-columns:30px repeat(4,minmax(0,1fr)) 30px}
+.calendar .times{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px}
+.calendar .dates button,.calendar .times button{font-size:16px;font-variant-numeric:tabular-nums;padding:8px 1px}
+.calendar .dates button{display:grid;justify-items:center;align-content:center;line-height:1.4;gap:3px}
+.calendar .dates button:not([aria-pressed]){border:none;font:30px/1 Georgia,serif}
+.dates button:last-child{grid-column:-2}.calendar button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.calendar button[aria-pressed=false]:hover{background:var(--mint);border-color:var(--ink)}
+.summary{display:grid;margin-block:22px 16px;padding:13px 16px;color:#16584d;background:#eef6f3;border-left:3px solid #368272;border-radius:3px 10px 10px 3px}
+.fields{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}.fields label{font-size:15px;font-weight:600}
+.calendar input:not([hidden]){display:block;width:100%;margin-top:6px}
+.calendar .notice{font-size:13px;margin-top:10px}.calendar .error,.calendar .danger{color:var(--accent)}
+.calendar .error:not(:empty){margin-block:15px}
+.calendar form>button,.calendar .actions,.calendar [role=status]{margin-top:18px}.calendar button[type=submit]{width:100%}.calendar .actions{gap:10px}
+.privacy{margin-top:16px;border:none!important;padding:4px 8px;color:var(--sub);font-size:14px}.privacy summary{font-weight:500}.privacy a{display:inline-block;margin-top:10px}
+@media(max-width:950px){.booking{grid-template-columns: .8fr 1.2fr;gap:24px}.fields{grid-template-columns:1fr}.calendar{padding:22px 17px}}
+@media(max-width:800px){.booking{grid-template-columns:1fr;padding:24px 0 36px;gap:20px;max-width:610px}.intro{padding-top:0}.intro h1{font-size:32px;margin-bottom:8px}.intro p:not(.eyebrow){font-size:15px;max-width:none}.intro .eyebrow{margin:0 0 6px}.intro .hours{font-size:13px!important;margin:10px 0 0}.questions{display:none}.calendar h2{font-size:21px}.calendar{border-radius:16px}.calendar .dates,.calendar .times{gap:7px;margin-top:15px}}
+@media(max-width:430px){.booking{padding:18px 0 28px;gap:15px}.calendar{padding:17px 13px}.calendar .dates{grid-template-columns:20px repeat(4,minmax(0,1fr)) 20px}.calendar .dates,.calendar .times{gap:5px}.calendar .times button{font-size:14px}.calendar .dates button{font-size:13px}.intro h1{font-size:28px}.intro p:not(.eyebrow){font-size:14px}.summary{font-size:14px}.calendar .actions button:not(.primary){font-size:14px}.calendar .dates button{padding-inline:0}.calendar .dates strong{white-space:nowrap}}

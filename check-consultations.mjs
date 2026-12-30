@@ -1,38 +1,44 @@
-// Run with node after build.mjs. Test redirects in memory, without any network request.
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
-const read = path => readFileSync(new URL(path, import.meta.url), 'utf8')
-const root = 'https://system.neoivyedu.com/consult?from=website'
-const target = lang => root + '&lang=' + lang
-const landing = read('booking/booking.js')
-const map = read('sitemap.xml')
-assert(read('robots.txt').includes('https://www.neoivyedu.com/sitemap.xml'))
-function verify(path, lang, from, locale, search = '') {
-  const html = read(path + 'index.html')
-  const link = { href: html.match(/id="open-calendar" href="([^"]+)"/)[1].replaceAll('&amp;', '&') }
-  const opened = []
-  runInNewContext(landing, {
-    location: { search, replace: url => opened.push(url) },
-    document: { body: { dataset: { language: locale } }, documentElement: {},
-      querySelector: sel => sel === '#open-calendar' ? link : {} },
-    navigator: { languages: [lang] }, URL, URLSearchParams
-  })
-  assert.deepEqual(opened, [target(lang).replace('website', from)])
-}
-for (const lang of ['zh','fr','en']) {
-  for (const section of ['', 'contact/', 'portal/', 'booking/']) {
-    const path = lang + '/' + section
-    const html = read(path + 'index.html')
-    const links = [...html.matchAll(/href="([^"]*\/consult\?[^"]+)"/g)].map(m => m[1].replaceAll('&amp;', '&'))
-    assert.deepEqual(links, Array(section === '' || section === 'booking/' ? 2 : 1).fill(target(lang)), path)
-    assert(!html.includes('calendar.google.com'))
-    assert(map.includes('https://www.neoivyedu.com/' + path))
+const read = path=>readFileSync(new URL(path,import.meta.url),'utf8')
+const host = 'https://www.neoivyedu.com/'
+const languages = ['fr','en','zh']
+const sitemap = read('sitemap.xml')
+assert(read('robots.txt').includes(host+'sitemap.xml'))
+const booking = read('booking/booking.js')
+assert(booking.includes('https://neo-ivy-booking.neo-ivy-education.workers.dev/consultations'))
+assert(booking.includes("credentials:'omit'"))
+assert(booking.includes("location.origin+location.pathname+'#manage='"))
+assert(!/calendar\.google\.com|system\.neoivyedu\.com|<iframe/.test(booking))
+for(const lang of languages){
+  for(const section of ['','contact/','portal/','booking/']){
+    const path=lang+'/'+section
+    const html=read(path+'index.html')
+    assert(html.includes('rel="canonical" href="'+host+path+'"'))
+    assert(sitemap.includes(host+path+'</loc>'))
+    assert(html.includes('<nav id="main-nav">'))
+    assert(html.includes('class="wrap foot"'))
+    assert(html.includes(`href="/${lang}/booking/"`))
+    if(section==='booking/')assert(html.includes('id="calendar"') && html.includes('/booking/booking.js?v='))
+    if(section!=='portal/')assert(!html.includes('system.neoivyedu.com'))
+    assert(!/calendar\.google\.com|system\.neoivyedu\.com\/consult/.test(html))
+    for(const link of html.matchAll(/(?:href|src)="\/([^"#?]*)/g)){
+      const target=link[1]
+      assert(!target.includes('..') && existsSync(target+(target.endsWith('/')?'index.html':'')),target)
+    }
+    for(const locale of languages)assert(html.includes('href="/'+locale+'/'+section+'"'))
   }
-  verify(lang + '/booking/', lang, 'website', lang)
-  verify('booking/', lang, 'maps')
-  verify('booking/', lang, 'website', undefined, '?from=website')
-  verify(lang + '/booking/', lang, 'maps', lang, '?from=maps')
+  for(const [search,expected] of [['','maps'],['?from=website','website'],['?from=maps','maps'],['?from=direct','direct']]){
+    const urls=[]
+    runInNewContext(read('site.js'),{
+      document:{body:{dataset:{entry:'booking'}}},
+      location:{search,hash:'#manage=test',replace:value=>urls.push(value)},
+      navigator:{languages:[lang+'-CA']},URLSearchParams,
+    })
+    assert.deepEqual(urls,['/'+lang+'/booking/?from='+expected+'#manage=test'])
+  }
 }
-assert.equal(read('index.html').split(target('fr').replace('&','&amp;')).length, 3)
-console.log('PASS | home, 12 localized pages, 12 booking redirects, sitemap and robots')
+assert(sitemap.includes(host+'booking/</loc>'))
+for(const f of ['index.html','booking/index.html','site.js'])assert(!/calendar\.google\.com|system\.neoivyedu\.com/.test(read(f)))
+console.log('PASS | website-only booking, 12 pages, local links, redirects, management fragments and sitemap')

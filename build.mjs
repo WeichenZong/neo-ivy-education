@@ -7,7 +7,6 @@ const base = 'https://' + fs.readFileSync('CNAME','utf8').trim();
 const names = {fr:'Français',en:'English',zh:'简体中文'};
 const entries = Object.entries(content);
 const urls = [...entries.map(([k])=>k+'/'),''];
-const alternates = urls.map(path=>`<link rel="alternate" hreflang="${content[path.slice(0,-1)]?.[0] || 'x-default'}" href="${base}/${path}">`).join('');
 const portalText = {
   zh: ['校务系统', '进入校务系统', '添加到主屏幕', '学生、家长和老师可在这里查看课表和课程提醒。'],
   en: ['School portal', 'Open school portal', 'Add to Home Screen', 'Students, parents and teachers can check schedules and class reminders here.'],
@@ -40,63 +39,114 @@ const sectionNames = {
   en: {contact:'Contact Us', booking:'Booking'},
   zh: {contact:'联系我们', booking:'预约咨询'}
 };
-const bookingUrl = lang => 'https://system.neoivyedu.com/consult?from=website&amp;lang=' + lang;
-const bookingText = JSON.parse(fs.readFileSync('booking/content.json','utf8'));
-const sectionPaths = [];
-function writeSection(k, type, body) {
-  const path = k+'/'+type+'/';
-  const label = type==='portal' ? portalText[k][0] : sectionNames[k][type];
-  const localizedLinks = entries.map(([lang]) => `<a lang="${content[lang][0]}" href="../../${lang}/${type}/">${names[lang]}</a>`).join(' ');
-  const variants = entries.map(([lang]) => `<link rel="alternate" hreflang="${content[lang][0]}" href="${base}/${lang}/${type}/">`).join('');
-  const description = type==='booking' ? bookingText[k].slice(0,2).join('. ') : label+' · Neo-IVY Education · '+config.address;
-  const html = `<!doctype html><html lang="${content[k][0]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${label} | Neo-IVY Education</title><meta name="description" content="${description}"><link rel="canonical" href="${base}/${path}">${variants}<link rel="stylesheet" href="../../site.css?v=${styleVersion}">${type==='booking'?'<link rel="stylesheet" href="../../booking/booking.css"><script src="../../booking/booking.js?v=consult" defer></script>':''}</head><body data-language="${k}"><header><a id="home" class="brand" href="../">NÉO-IVY Education</a><nav><a href="../contact/">${sectionNames[k].contact}</a><a href="${bookingUrl(k)}">${sectionNames[k].booking}</a>${portalTab(k,'../',type==='portal')}</nav><div class="langs">${localizedLinks}</div></header><main>${body}</main></body></html>`;
-  fs.mkdirSync(path,{recursive:true});
-  fs.writeFileSync(path+'index.html',html);
-  sectionPaths.push(path);
+const bookingText = JSON.parse(fs.readFileSync('booking/content.json','utf8'))
+const sectionPaths = []
+const version = p => createHash('sha256').update(fs.readFileSync(p)).digest('hex').slice(0,12)
+const assets = { js:version('site.js'), calendar:version('booking/booking.js'), css:version('booking/booking.css') }
+const actions = {
+  zh:['预约免费咨询','预约咨询','菜单','主页','咨询预约隐私说明','选好时间，学校管理员会按预约时间致电，和你聊聊学习需求与课程安排。','免费电话咨询','30 分钟','联系学校'],
+  fr:['Réserver ma consultation gratuite','Réserver','Menu','Accueil','Confidentialité des réservations','Choisissez une heure. Un membre de l’administration vous appellera pour discuter des besoins de l’élève et des cours offerts.','Consultation téléphonique gratuite','30 minutes','Contacter l’école'],
+  en:['Book a free consultation','Book a call','Menu','Home','Booking privacy','Choose a time for a school administrator to call you about learning needs and course options.','Free phone consultation','30 minutes','Contact the school']
 }
-for(const path of urls){
- const k=path.slice(0,-1)||'fr', d=content[k], pre=path?'../':'./';
- const labels={fr:{phone:'Téléphone',email:'Courriel',address:'Adresse'},en:{phone:'Phone',email:'Email',address:'Address'},zh:{phone:'电话',email:'邮箱',address:'教室地址'}}[k];
- const {format,directions,map}=d[27];
- const destination=encodeURIComponent(config.address);
- const title=d[1]+' | Neo-IVY Education';
- const links=entries.map(([id,v])=>`<a data-lang="${id}" lang="${v[0]}" hreflang="${v[0]}" href="${pre}${id}/" ${id===k?'aria-current="true"':''}>${names[id]}</a>`).join('');
- const buttons = config.confirmed
-   ? `<a class="btn call-contact" href="#contact-phone">${d[6]}</a><a class="btn call-dial" href="tel:${config.phone}">${d[6]}</a><a class="btn" href="mailto:${config.email}?subject=${encodeURIComponent(d[1])}">${d[7]}</a>`
-   : [d[6],d[7]].map(label => `<a class="btn" href="#contact">${label}</a>`).join('');
- const bookingLink = `<a class="btn" href="${bookingUrl(k)}">${{fr:"Réserver ma consultation gratuite",en:"Book a free consultation",zh:"预约免费咨询"}[k]}</a>`;
- const cards=rows=>rows.map(([title,body])=>`<article class="item"><h3>${title}</h3><p>${body}</p></article>`).join('');
- const contactSection=`<section class="dark" id="contact" aria-labelledby="contact-heading">
-<div class="wrap section">
-  <div class="contact-grid">
-    <div>
-      <h2 id="contact-heading">${d[10]}</h2>
-      <dl class="contact-list">
-        ${config.confirmed ? `<div><dt>${labels.phone}</dt><dd><a id="contact-phone" href="tel:${config.phone}">${config.phone.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, '+1 $1-$2-$3')}</a></dd></div>
-        <div><dt>${labels.email}</dt><dd><a href="mailto:${config.email}">${config.email}</a></dd></div>` : ''}
-        <div><dt>${labels.address}</dt><dd><address>${config.address}</address><a class="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=${destination}">${directions}</a></dd></div>
-      </dl>
-      ${config.confirmed ? '' : `<p>${d[24]}</p>`}
-    </div>
-    <aside class="wechat">
-      <h3>${d[27].wechatTitle}</h3>
-      <a href="${pre}images/wechat-qr.png"><img width="192" height="192" loading="lazy" src="${pre}images/wechat-qr.png" alt="${d[27].wechatTitle} · QR"></a>
-      <p>${d[27].wechatHelp}</p>
-    </aside>
+const privacy = {
+  zh:'未成年人请由家长预约。管理员使用称呼、电话、语言、预约入口和时间安排回电。资料由 Cloudflare 托管，与学员档案分开。取消时立即移除联系方式，其他记录在蒙特利尔预约日结束后首次访问咨询日历时清理。当前标签页保存管理凭据。持有私人链接的人可以查看时间、改期或取消，请勿转发。如需更正或删除资料，请联系学校。',
+  en:'A parent should book for a minor. School administrators use your name, phone number, language, booking channel and time to arrange the call. Cloudflare stores these details separately from school records. Contact details are removed on cancellation or the first time the calendar is accessed after the booking day in Montréal. This tab stores a key. Anyone with your private link can view the time, reschedule or cancel. Keep it private. Contact us to correct or delete your details.',
+  fr:'Pour un mineur, un parent doit réserver. L’administration utilise le nom, le numéro, la langue, la provenance et l’heure pour organiser l’appel. Cloudflare héberge ces données séparément des dossiers scolaires. Les coordonnées sont supprimées à l’annulation ou au premier accès au calendrier après le jour du rendez-vous à Montréal. Cet onglet conserve une clé. Toute personne disposant du lien privé peut consulter l’heure, modifier ou annuler la réservation. Ne partagez pas ce lien. Contactez-nous pour faire corriger ou supprimer vos données.'
+}
+const arrow = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>'
+const page = (key,section) => `/${key}/`+(section?section+'/':'')
+const call = k => `<a class="btn primary" href="${page(k,'booking')}">${actions[k][0]}${arrow}</a>`
+const phones = config.phone.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, '+1 $1-$2-$3')
+const phone = `<a href="tel:${config.phone}">${phones}</a>`
+const mail = `<a href="mailto:${config.email}">${config.email}</a>`
+function header(k,type) {
+  const d=content[k], h=page(k), a=actions[k]
+  const languages=entries.map(([id,v])=>`<a data-lang="${id}" href="${page(id,type)}" lang="${v[0]}" hreflang="${v[0]}" aria-label="${names[id]}" ${id===k?'aria-current="true"':''}>${id==='zh'?'中':id.toUpperCase()}</a>`).join('')
+  return `<header class="top"><div class="wrap mast">
+    <a class="brand" href="${h}" aria-label="Néo-Ivy Education · ${a[3]}">NÉO-IVY <i>Education</i></a>
+    <nav id="main-nav"><a href="${h}#team">${d[8]}</a><a href="${h}#courses">${d[9]}</a>
+      <a href="${page(k,'contact')}"${type==='contact'?' aria-current="page"':''}>${sectionNames[k].contact}</a>
+      ${portalTab(k,h,type==='portal')}</nav>
+    <div class="langs">${languages}</div>
+    <a href="${page(k,'booking')}" class="btn primary top-book"${type==='booking'?' aria-current="page"':''}>${a[1]}${arrow}</a>
+    <button type="button" class="hamburger" aria-label="${a[2]}" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+  </div></header>`
+}
+function writePage(k,type,body,root=false){
+  const d=content[k], booking=type==='booking', a=actions[k]
+  const path=root?'':page(k,type).slice(1)
+  const title=(type==='portal'?portalText[k][0]:booking?a[6]:type?sectionNames[k][type]:d[1])+' | Neo-IVY Education'
+  const description=booking?bookingText[k].slice(0,2).join('. '):type?title+' · '+config.address:d[3]+'. '+d[27].format+'. '+d[4]+' '+d[5]
+  const variants=entries.map(([id,v])=>`<link rel="alternate" hreflang="${v[0]}" href="${base}${page(id,type)}">`).join('')
+  const info={'@context':'https://schema.org','@type':'EducationalOrganization',name:'Neo-IVY Education',url:base,address:config.address,areaServed:'Québec',description:d[5],telephone:config.phone}
+  const html=`<!doctype html>
+<html lang="${d[0]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${title}</title><meta name="description" content="${description}"><meta name="referrer" content="no-referrer">
+<link rel="canonical" href="${base}/${path}">${variants}${!type||booking?`<link rel="alternate" hreflang="x-default" href="${base}/${booking?'booking/':''}">`:''}
+<link rel="stylesheet" href="/site.css?v=${styleVersion}"><script src="/site.js?v=${assets.js}" defer></script>
+${!type?`<script type="application/ld+json">${JSON.stringify(info)}</script>`:''}
+${booking?`<link rel="stylesheet" href="/booking/booking.css?v=${assets.css}"><script src="/booking/booking.js?v=${assets.calendar}" defer></script>`:''}
+</head><body data-entry="${root?'root':'language'}" data-language="${k}" data-page="${type || 'home'}">
+${header(k,type)}
+<main id="top">${body}</main>
+<footer><div class="wrap foot"><span>NÉO-IVY Education · Québec</span>${phone}${mail}<a href="${page(k,'contact')}">${d[10]} ${arrow}</a></div></footer>
+</body></html>`
+  if(path)fs.mkdirSync(path,{recursive:true})
+  fs.writeFileSync(path+'index.html',html)
+  if(type)sectionPaths.push(path)
+}
+function booking(k){
+  const t=actions[k]
+  return `<section class="wrap booking"><div class="intro">
+  <p class="eyebrow">${t[7]}</p><h1>${t[6]}</h1><p>${t[5]}</p><p class="hours">${bookingText[k][1]}</p>
+  <div class="questions">${phone}</div></div>
+  <div><div class="calendar" id="calendar"><p role="status">${bookingText[k][2]}</p><noscript>${t[8]} · ${phone}</noscript></div>
+  <details class="privacy" id="privacy"><summary>${t[4]}</summary><p>${privacy[k]}</p>${mail}</details>
+  </div></section>`
+}
+const board = k => `<figure class="board"><svg viewBox="0 0 480 370" role="img" aria-label="${content[k][25]} · y = x²">
+  <defs><pattern id="grid" x="0" y="10" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" fill="none" stroke="#a5c4e2" stroke-opacity=".24"/></pattern></defs>
+  <rect width="480" height="370" fill="url(#grid)"/>
+  <g fill="none" stroke="#b2cbdc" stroke-width="1.5"><path d="M30 290h420l-7-5m7 5-7 5M240 337V27l-5 7m5-7 5 7"/>
+  <path stroke-dasharray="5 5" stroke="#f2b288" d="M240 130h80v160"/></g>
+  <path d="M140 40Q240 540 340 40" stroke="#fff5dc" stroke-linecap="round" stroke-width="4" fill="none"/>
+  <circle cx="320" cy="130" r="7" fill="#ff916b"/><circle cx="240" cy="290" r="4" fill="#fff5dc"/>
+  <g font-family="Georgia,serif" font-style="italic" font-size="22" fill="#faf5e9"><text x="253" y="36">y</text><text x="445" y="315">x</text><text x="43" y="93" font-size="30">y = x²</text><text x="337" y="136" fill="#f7b897">(2, 4)</text></g>
+  <g fill="#c6d6e6" font-family="Georgia,serif" font-size="15"><text x="220" y="310">0</text><text x="316" y="313">2</text><text x="220" y="135">4</text></g>
+  </svg><figcaption>${content[k][25]}<i>ƒ (x)</i></figcaption></figure>`
+for (const [k,d] of entries) {
+ const labels={fr:['Téléphone','Courriel','Adresse'],en:['Phone','Email','Address'],zh:['电话','邮箱','教室地址']}[k]
+ const {format,directions,map,wechatTitle,wechatHelp}=d[27]
+ const destination=encodeURIComponent(config.address)
+ const cards=rows=>rows.map(([title,body],i)=>`<article class="item"><span>0${i+1}</span><h3>${title}</h3><p>${body}</p></article>`).join('')
+ const contact=(single=false)=>`<section class="dark" id="contact" aria-labelledby="contact-heading">
+  <div class="wrap section"><div class="contact-grid"><div>
+   <p class="eyebrow">Pointe-Claire · Québec</p>
+   <${single?'h1':'h2'} id="contact-heading">${d[10]}</${single?'h1':'h2'}>
+   <dl>${config.confirmed?`<div><dt>${labels[0]}</dt><dd>${phone}</dd></div><div><dt>${labels[1]}</dt><dd>${mail}</dd></div>`:''}
+   <div><dt>${labels[2]}</dt><dd><address>${config.address}</address><a class="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=${destination}">${directions} ↗</a></dd></div></dl>
+   ${call(k)}</div>
+   <aside><h3>${wechatTitle}</h3><a href="/images/wechat-qr.png"><img width="176" height="176" loading="lazy" src="/images/wechat-qr.png" alt="${wechatTitle}"></a><p>${wechatHelp}</p></aside>
   </div>
   <iframe class="location-map" title="${map}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${destination}&amp;hl=${k}&amp;z=16&amp;output=embed"></iframe>
-</div></section>`;
- const html=`<!doctype html><html lang="${d[0]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${title}</title><meta name="description" content="${d[3]}. ${format}. ${d[4]}. ${d[5]}"><link rel="canonical" href="${base}/${path}">${alternates}<link rel="stylesheet" href="${pre}site.css?v=${styleVersion}"><script src="${pre}site.js" defer></script><script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'EducationalOrganization',name:'Neo-IVY Education',url:base,address:config.address,areaServed:'Québec',description:d[5]})}</script></head><body data-entry="${path?'language':'root'}"><header><a class="brand" href="#top"><i>N</i>ÉO-IVY <small>Education</small></a><nav><a href="#team">${d[8]}</a><a href="#courses">${d[9]}</a><a href="${pre}${k}/contact/">${sectionNames[k].contact}</a><a href="${bookingUrl(k)}">${sectionNames[k].booking}</a>${portalTab(k,pre+k+'/')}</nav><div class="langs">${links}</div></header><main id="top"><div class="wrap hero"><div><p class="eyebrow">${d[3]}</p><h1>${d[2]}</h1><strong class="formats">${format}</strong><span>${d[4]}</span><p>${d[5]}</p><div class="actions">${bookingLink}${buttons}</div></div><figure class="board"><svg viewBox="0 0 400 280" aria-hidden="true"><g stroke="#a6c5cc" stroke-width="1.5"><path d="M25 225H375 M200 15V255"/><path stroke-dasharray="4 5" d="M98 110H302V225"/></g><path d="M67 35 Q200 414 333 35" fill="none" stroke="#fff5da" stroke-width="4"/><circle cx="302" cy="112" r="6" fill="#ff987e"/><g fill="#fff5da" font-family="Georgia,serif" font-style="italic"><text x="34" y="48" font-size="25">ƒ(x)</text><text x="360" y="246">x</text><text x="212" y="25">y</text></g></svg><figcaption>${d[25]} &nbsp; / &nbsp; y = x²</figcaption></figure></div><section class="band" id="team"><div class="wrap section"><p class="eyebrow">${d[8]}</p><h2>${d[11]}</h2><div class="grid">${cards(d.slice(12,15))}</div></div></section><section class="wrap section" id="courses"><p class="eyebrow">${d[9]}</p><div class="lead"><h2>${d[15]}</h2><p>${d[16]}</p></div><div class="grid">${cards(d.slice(17,20))}</div></section><section class="band"><div class="wrap section"><h2>${d[20]}</h2>${d.slice(21,23).map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>${contactSection}</main><footer>Neo-IVY Education · Québec</footer><div class="mobile">${buttons}</div></body></html>`;
- if(path){
-   writeSection(k,'portal',portal(k));
-   writeSection(k,'contact',contactSection.replace('<h2 id="contact-heading">'+d[10]+'</h2>', '<h1 id="contact-heading">'+sectionNames[k].contact+'</h1>').replaceAll('../images/','../../images/'));
-   const [heading,hours,open] = bookingText[k];
-   const link = `<a id="open-calendar" href="${bookingUrl(k)}">`;
-   writeSection(k,'booking',`<div class="wrap section"><h1>${heading}</h1><p id="hours">${hours}</p><div id="calendar">${link}${open}</a></div><a href="../contact/">${sectionNames[k].contact}</a></div>`);
- }
- if(path) fs.mkdirSync(path,{recursive:true});
- fs.writeFileSync(path+'index.html',html);
+  </div></section>`
+ const home=`<section class="wrap hero"><div>
+    <p class="eyebrow">${d[3]}</p><h1>${d[2]}</h1>
+    <strong>${format}</strong><p>${d[4]}</p><p>${d[5]}</p>
+    <div class="actions">${call(k)}<a href="tel:${config.phone}">${d[6]}</a><a href="mailto:${config.email}">${d[7]}</a></div>
+  </div>${board(k)}</section>
+  <section class="band" id="team"><div class="wrap section"><p class="eyebrow">${d[8]}</p><h2>${d[11]}</h2><div class="grid">${cards(d.slice(12,15))}</div></div></section>
+  <section class="wrap section" id="courses"><p class="eyebrow">${d[9]}</p><div class="lead"><h2>${d[15]}</h2><p>${d[16]}</p></div><div class="grid">${cards(d.slice(17,20))}</div></section>
+  <section class="band"><div class="wrap section faq"><h2>${d[20]}</h2><div>${d.slice(21,23).map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>
+  ${contact()}`
+ writePage(k,'',home)
+ if(k==='fr')writePage(k,'',home,true)
+ writePage(k,'contact',contact(true))
+ writePage(k,'portal',portal(k))
+ writePage(k,'booking',booking(k))
 }
-fs.writeFileSync('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+[...urls,...sectionPaths].map(p=>'<url><loc>'+base+'/'+p+'</loc></url>').join('')+'</urlset>');
-fs.writeFileSync('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n');
-
+fs.writeFileSync('booking/index.html',`<!doctype html><html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consultation · Néo-Ivy Education</title><link rel="canonical" href="${base}/booking/"><link rel="stylesheet" href="/site.css?v=${styleVersion}"><script src="/site.js?v=${assets.js}" defer></script></head>
+<body data-entry="booking"><main class="wrap section"><h1>NÉO-IVY Education</h1><div class="actions">${entries.map(([k])=>`<a class="btn" href="${page(k,'booking')}?from=maps">${actions[k][6]}</a>`).join('')}</div>${phone}</main></body></html>`)
+fs.writeFileSync('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+[...urls,...sectionPaths,'booking/'].map(p=>'<url><loc>'+base+'/'+p+'</loc></url>').join('')+'</urlset>')
+fs.writeFileSync('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n')

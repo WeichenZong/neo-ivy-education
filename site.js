@@ -1,13 +1,13 @@
 const entry = document.body.dataset.entry
 const params = new URLSearchParams(location.search)
-if (entry === 'root' || entry === 'booking') {
+if (entry === 'root' || entry === 'booking' || entry === 'mcp') {
   let saved
   try { saved = localStorage.getItem('neo-language') } catch {}
   const langs = (navigator.languages || [navigator.language]).map(tag=>tag.split('-')[0])
   const lang = [params.get('lang'),saved,...langs].find(v=>['fr','en','zh'].includes(v)) || 'fr'
   const source = ['website','direct'].includes(params.get('from')) ? params.get('from') : 'maps'
   const route = entry==='booking' ? 'booking/?from='+source : location.search
-  location.replace('/'+lang+'/'+route+location.hash)
+  location.replace('/'+lang+'/'+(entry==='mcp'?'mcp/':route+location.hash))
 } else {
   const menu = document.querySelector('.hamburger')
   const toggle = open => {

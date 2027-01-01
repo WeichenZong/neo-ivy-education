@@ -1,6 +1,9 @@
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
-const styleVersion = createHash('sha256').update(fs.readFileSync(new URL('site.css', import.meta.url))).digest('hex').slice(0,12);
+import {ai, mcpPage} from './mcp/page.mjs'
+// GitHub Pages serves the LF versions of these text assets on every platform.
+const version = p => createHash('sha256').update(fs.readFileSync(p,'utf8').replaceAll('\r\n','\n')).digest('hex').slice(0,12)
+const styleVersion = version('site.css')
 const content = JSON.parse(fs.readFileSync(new URL('content.json',import.meta.url)));
 const config = JSON.parse(fs.readFileSync(new URL('contact.json',import.meta.url)));
 const base = 'https://' + fs.readFileSync('CNAME','utf8').trim();
@@ -37,6 +40,7 @@ function portal(k) {
       <a class="btn" href="https://system.neoivyedu.com/">${enter}</a>
       <a class="btn" data-windows="${windows}" href="https://system.neoivyedu.com/?install=${k}">${install}</a>
       <a class="btn" href="${testingURL}">${testingText[k][1]}</a>
+      <a class="btn" href="/${k}/mcp/">${ai[k].portal}</a>
     </div>
     <p hidden id="windows-info" style="margin: 24px auto 0; max-width: 64ch; font-size: 15px; line-height: 1.6; text-wrap: balance">${note}</p>
     <script src="/portal.js?v=${version('portal.js')}" defer></script>
@@ -49,8 +53,13 @@ const sectionNames = {
 };
 const bookingText = JSON.parse(fs.readFileSync('booking/content.json','utf8'))
 const sectionPaths = []
-const version = p => createHash('sha256').update(fs.readFileSync(p)).digest('hex').slice(0,12)
-const assets = { js:version('site.js'), calendar:version('booking/booking.js'), css:version('booking/booking.css') }
+const siteScriptVersion = version('site.js')
+const pageAssets = {booking:'booking/booking',mcp:'mcp/mcp'}
+function pageResources(type){
+  const path=pageAssets[type]
+  if(!path)return ''
+  return `<link rel="stylesheet" href="/${path}.css?v=${version(path+'.css')}"><script src="/${path}.js?v=${version(path+'.js')}" defer></script>`
+}
 const actions = {
   zh:['预约免费咨询','预约咨询','菜单','主页','咨询预约隐私说明','选好时间，学校管理员会按预约时间致电，和你聊聊学习需求与课程安排。','免费电话咨询','30 分钟','联系学校'],
   fr:['Réserver ma consultation gratuite','Réserver','Menu','Accueil','Confidentialité des réservations','Choisissez une heure. Un membre de l’administration vous appellera pour discuter des besoins de l’élève et des cours offerts.','Consultation téléphonique gratuite','30 minutes','Contacter l’école'],
@@ -74,7 +83,8 @@ function header(k,type) {
     <a class="brand" href="${h}" aria-label="Néo-Ivy Education · ${a[3]}">NÉO-IVY <i>Education</i></a>
     <nav id="main-nav"><a href="${h}#team">${d[8]}</a><a href="${h}#courses">${d[9]}</a>
       <a href="${page(k,'contact')}"${type==='contact'?' aria-current="page"':''}>${sectionNames[k].contact}</a>
-      ${portalTab(k,h,type==='portal')}</nav>
+      ${portalTab(k,h,type==='portal')}
+      <a class="ai-tab" href="${page(k,'mcp')}"${type==='mcp'?' aria-current="page"':''}>${ai[k].nav}</a></nav>
     <div class="langs">${languages}</div>
     <a href="${page(k,'booking')}" class="btn primary top-book"${type==='booking'?' aria-current="page"':''}>${a[1]}${arrow}</a>
     <button type="button" class="hamburger" aria-label="${a[2]}" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
@@ -83,17 +93,18 @@ function header(k,type) {
 function writePage(k,type,body,root=false){
   const d=content[k], booking=type==='booking', a=actions[k]
   const path=root?'':page(k,type).slice(1)
-  const title=(type==='portal'?portalText[k][0]:booking?a[6]:type?sectionNames[k][type]:d[1])+' | Neo-IVY Education'
-  const description=booking?bookingText[k].slice(0,2).join('. '):type?title+' · '+config.address:d[3]+'. '+d[27].format+'. '+d[4]+' '+d[5]
+  const mcp=type==='mcp'
+  const title=(mcp?ai[k].label:type==='portal'?portalText[k][0]:booking?a[6]:type?sectionNames[k][type]:d[1])+' | Neo-IVY Education'
+  const description=mcp?ai[k].intro:booking?bookingText[k].slice(0,2).join('. '):type?title+' · '+config.address:d[3]+'. '+d[27].format+'. '+d[4]+' '+d[5]
   const variants=entries.map(([id,v])=>`<link rel="alternate" hreflang="${v[0]}" href="${base}${page(id,type)}">`).join('')
   const info={'@context':'https://schema.org','@type':'EducationalOrganization',name:'Neo-IVY Education',url:base,address:config.address,areaServed:'Québec',description:d[5],telephone:config.phone}
   const html=`<!doctype html>
 <html lang="${d[0]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title><meta name="description" content="${description}"><meta name="referrer" content="no-referrer">
-<link rel="canonical" href="${base}/${path}">${variants}${!type||booking?`<link rel="alternate" hreflang="x-default" href="${base}/${booking?'booking/':''}">`:''}
-<link rel="stylesheet" href="/site.css?v=${styleVersion}"><script src="/site.js?v=${assets.js}" defer></script>
+<link rel="canonical" href="${base}/${path}">${variants}${!type||booking||mcp?`<link rel="alternate" hreflang="x-default" href="${base}/${type?type+'/':''}">`:''}
+<link rel="stylesheet" href="/site.css?v=${styleVersion}"><script src="/site.js?v=${siteScriptVersion}" defer></script>
 ${!type?`<script type="application/ld+json">${JSON.stringify(info)}</script>`:''}
-${booking?`<link rel="stylesheet" href="/booking/booking.css?v=${assets.css}"><script src="/booking/booking.js?v=${assets.calendar}" defer></script>`:''}
+${pageResources(type)}
 </head><body data-entry="${root?'root':'language'}" data-language="${k}" data-page="${type || 'home'}">
 ${header(k,type)}
 <main id="top">${body}</main>
@@ -151,10 +162,16 @@ for (const [k,d] of entries) {
  if(k==='fr')writePage(k,'',home,true)
  writePage(k,'contact',contact(true))
  writePage(k,'portal',portal(k))
+ writePage(k,'mcp',mcpPage(k,portalText[k][1],arrow))
  writePage(k,'booking',booking(k))
 }
 fs.writeFileSync('booking/index.html',`<!doctype html><html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Consultation · Néo-Ivy Education</title><link rel="canonical" href="${base}/booking/"><link rel="stylesheet" href="/site.css?v=${styleVersion}"><script src="/site.js?v=${assets.js}" defer></script></head>
+<title>Consultation · Néo-Ivy Education</title><link rel="canonical" href="${base}/booking/"><link rel="stylesheet" href="/site.css?v=${styleVersion}"><script src="/site.js?v=${siteScriptVersion}" defer></script></head>
 <body data-entry="booking"><main class="wrap section"><h1>NÉO-IVY Education</h1><div class="actions">${entries.map(([k])=>`<a class="btn" href="${page(k,'booking')}?from=maps">${actions[k][6]}</a>`).join('')}</div>${phone}</main></body></html>`)
-fs.writeFileSync('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+[...urls,...sectionPaths,'booking/'].map(p=>'<url><loc>'+base+'/'+p+'</loc></url>').join('')+'</urlset>')
+fs.writeFileSync('mcp/index.html',`<!doctype html><html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portail IA · Néo-Ivy Education</title><meta name="referrer" content="no-referrer"><link rel="canonical" href="${base}/mcp/">
+${entries.map(([k,d])=>`<link rel="alternate" hreflang="${d[0]}" href="${base}${page(k,'mcp')}">`).join('')}<link rel="alternate" hreflang="x-default" href="${base}/mcp/">
+<link rel="stylesheet" href="/site.css?v=${styleVersion}"><script src="/site.js?v=${siteScriptVersion}" defer></script></head>
+<body data-entry="mcp"><main class="wrap section"><h1>NÉO-IVY Education · MCP</h1><div class="actions">${entries.map(([k,d])=>`<a class="btn" lang="${d[0]}" href="${page(k,'mcp')}">${names[k]}</a>`).join('')}</div></main></body></html>`)
+fs.writeFileSync('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+[...urls,...sectionPaths,'booking/','mcp/'].map(p=>'<url><loc>'+base+'/'+p+'</loc></url>').join('')+'</urlset>')
 fs.writeFileSync('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n')

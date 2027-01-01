@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI portal | Neo-IVY Education</title><meta name="description" content="Connect a compatible assistant to your school account. Students, parents, teachers, schedulers and administrators keep the same access they have in the school portal."><meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://www.neoivyedu.com/en/mcp/"><link rel="alternate" hreflang="fr-CA" href="https://www.neoivyedu.com/fr/mcp/"><link rel="alternate" hreflang="en-CA" href="https://www.neoivyedu.com/en/mcp/"><link rel="alternate" hreflang="zh-Hans" href="https://www.neoivyedu.com/zh/mcp/"><link rel="alternate" hreflang="x-default" href="https://www.neoivyedu.com/mcp/">
+<link rel="stylesheet" href="/site.css?v=2a5d09597e4f"><script src="/site.js?v=cdf564c478ea" defer></script>
+
+<link rel="stylesheet" href="/mcp/mcp.css?v=173f3bd56338"><script src="/mcp/mcp.js?v=6d75aa6790ee" defer></script>
+</head><body data-entry="language" data-language="en" data-page="mcp">
+<header class="top"><div class="wrap mast">
+    <a class="brand" href="/en/" aria-label="Néo-Ivy Education · Home">NÉO-IVY <i>Education</i></a>
+    <nav id="main-nav"><a href="/en/#team">Our tutors</a><a href="/en/#courses">Tutoring</a>
+      <a href="/en/contact/">Contact Us</a>
+      <a class="portal-tab assessment-tab" href="https://testing.neoivyedu.com/my-tests">Assessments</a><a class="portal-tab" href="/en/portal/">School portal</a>
+      <a class="ai-tab" href="/en/mcp/" aria-current="page">AI access</a></nav>
+    <div class="langs"><a data-lang="fr" href="/fr/mcp/" lang="fr-CA" hreflang="fr-CA" aria-label="Français" >FR</a><a data-lang="en" href="/en/mcp/" lang="en-CA" hreflang="en-CA" aria-label="English" aria-current="true">EN</a><a data-lang="zh" href="/zh/mcp/" lang="zh-Hans" hreflang="zh-Hans" aria-label="简体中文" >中</a></div>
+    <a href="/en/booking/" class="btn primary top-book">Book a call<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <button type="button" class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+  </div></header>
+<main id="top"><div class="mcp" data-success="Copied" data-manual="Use your device’s menu to copy the selected text.">
+    <section class="wrap mcp-intro">
+      <div>
+        <p class="eyebrow">AI portal</p>
+        <h1>Check your schedule with an AI assistant</h1>
+        <p>Connect a compatible assistant to your school account. Students, parents, teachers, schedulers and administrators keep the same access they have in the school portal.</p>
+        <div class="actions"><a class="btn primary" href="#clients">Choose my assistant<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <a href="https://system.neoivyedu.com/">Open school portal</a></div>
+      </div>
+      <div class="server">
+        <div class="server-label"><h2>MCP server address</h2><button class="copy" type="button" hidden data-copy="address" aria-describedby="address"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg><span>Copy address</span></button></div>
+        <code id="address" dir="ltr">https://system.neoivyedu.com/api/mcp</code>
+        <p lang="en">Streamable HTTP <span aria-hidden="true">·</span> OAuth</p>
+        <div class="server-label"><h3>Setup prompt for your assistant</h3><button class="copy" type="button" hidden data-copy="instruction" aria-describedby="instruction"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg><span>Copy prompt</span></button></div>
+        <p id="instruction">Follow the guide and examples at https://github.com/WeichenZong/neo-ivy-mcp to configure the connection and install the Skill if supported. If this app supports MCP with Streamable HTTP and OAuth DCR, help me connect Néo-Ivy at https://system.neoivyedu.com/api/mcp. I’ll sign in on the school website myself. First check my tools and permissions with school_overview and school_capabilities. Never suggest or reveal actions or financial information outside my permissions. Ask me to clarify names that match multiple people, unclear speech or dates, and missing details. Wait for my explicit approval before submitting any change.</p>
+      </div>
+    </section>
+    <div class="band" id="clients"><div class="wrap section mcp-steps">
+      <section>
+        <h2><span>01</span>Add a connection</h2>
+        <p>Availability depends on your version, plan and workspace settings. If you don’t see the option, use the school portal.</p>
+        <details name="client">
+    <summary>ChatGPT</summary><p>On ChatGPT web, look in Plugins for the option to add a custom MCP server. Paste the address and choose OAuth. Your workspace may require an administrator to set this up.</p><a class="guide" href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">ChatGPT · Official guide <span aria-hidden="true">↗</span></a>
+  </details><details name="client">
+    <summary>Codex</summary><p>In your Codex MCP configuration, add Néo-Ivy as a Streamable HTTP server using the address above. Start OAuth sign-in in your browser.</p><a class="guide" href="https://developers.openai.com/codex/mcp/">Codex · Official guide <span aria-hidden="true">↗</span></a>
+  </details><details name="client">
+    <summary>Claude</summary><p>In Connectors, add a custom connector named Néo-Ivy. Paste the server address and choose OAuth. For a managed workspace, an owner may need to add it first. Choose automatic registration (DCR) if prompted.</p><a class="guide" href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Claude · Official guide <span aria-hidden="true">↗</span></a>
+  </details><details name="client">
+    <summary>Gemini</summary><p>Where available, add the server in Settings → Connected Apps on the Gemini website. Google currently limits this option to adults in the US with personal accounts in English. Check availability in Canada.</p><a class="guide" href="https://support.google.com/gemini/answer/17209137?hl=en">Gemini · Official guide <span aria-hidden="true">↗</span></a>
+  </details><details name="client">
+    <summary>Gemini CLI</summary><p>These steps are for Gemini CLI. In its MCP settings, use the address as httpUrl and follow the browser’s OAuth sign-in flow. The Gemini app may not offer this option.</p><a class="guide" href="https://geminicli.com/docs/tools/mcp-server/">Gemini CLI · Official guide <span aria-hidden="true">↗</span></a>
+  </details><details name="client">
+    <summary>Muse · Dot</summary><p>Try this only if your version accepts custom remote MCP servers with Streamable HTTP and OAuth. Otherwise, use the school portal. Compatibility with Néo-Ivy has not been verified for these apps.</p>
+  </details>
+      </section>
+      <section>
+        <h2><span>02</span>Choose what to allow</h2>
+        <p>Sign in yourself on system.neoivyedu.com. Never give an assistant passwords, verification codes, access tokens or private records.</p><p>Basic access is read-only. Grant only the additional permissions you need. Your assistant may receive authorized data and carry out permitted routine actions directly.</p><p>Changes to classes, finances, personal records or permissions each need your confirmation on the school website. You can revoke access at any time in the school portal.</p>
+        <div class="actions"><a class="btn" href="https://system.neoivyedu.com/">Open school portal<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      </section>
+    </div></div>
+    <section class="wrap section mcp-examples">
+      <h2><span>03</span>Try a read-only request</h2>
+      <div><div class="example"><p id="check">Use school_overview to check my Néo-Ivy connection. Summarize my permissions without showing personal information or changing anything.</p><button class="copy" type="button" hidden data-copy="check" aria-describedby="check"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg><span>Copy prompt</span></button></div><div class="example"><p id="schedule">Use school_schedule to list my class dates and times for this week in Montréal time. Leave out names and contact details. Make no changes.</p><button class="copy" type="button" hidden data-copy="schedule" aria-describedby="schedule"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg><span>Copy prompt</span></button></div></div>
+      <a class="guide" href="https://github.com/WeichenZong/neo-ivy-mcp">Public project on GitHub <span aria-hidden="true">↗</span></a>
+    </section>
+    <div id="copy-feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+  </div></main>
+<footer><div class="wrap foot"><span>NÉO-IVY Education · Québec</span><a href="tel:+15146380656">+1 514-638-0656</a><a href="mailto:info@neoivyedu.com">info@neoivyedu.com</a><a href="/en/contact/">Contact <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></footer>
+</body></html>

@@ -55,9 +55,12 @@ aside{font-size:14px;text-align:center;max-width:300px}aside img{display:block;m
 .foot a{gap:8px}.foot span{font-weight:650}
 .portal{min-height:62vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
 .portal h1{margin-bottom:20px}.portal .actions{justify-content:center}
+@media(min-width:1151px) and (max-width:1260px){
+.mast{gap:14px}.mast nav{gap:14px}
+}
 @media(max-width:1150px){
 .mast{min-height:72px;gap:18px}.hamburger{display:flex}
-.mast nav{display:none}.mast.open nav{display:grid;gap:0;position:absolute;top:100%;left:0;width:100%;background:var(--paper);box-shadow:0 15px 28px #132b4615;padding:6px 5% 18px;border-bottom:1px solid var(--line)}
+.mast nav{display:none}.mast.open nav{display:grid;gap:0;position:absolute;top:100%;left:0;width:100%;max-height:calc(100dvh - 100%);overflow-y:auto;background:var(--paper);box-shadow:0 15px 28px #132b4615;padding:6px 5% 18px;border-bottom:1px solid var(--line)}
 .mast nav a{padding-block:12px;border-top:1px solid var(--line)}
 .hero{gap:4.5vw}.hero .actions{gap:14px}.hero .actions .btn{padding:12px 14px}
 }

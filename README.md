@@ -16,6 +16,12 @@
 
 三语 `portal/` 页面通过 `portal.js` 在 Windows 显示桌面安装入口，手机沿用主屏幕安装说明。点击后转到教务域的同语言安装页。Windows 自启动由 Edge 确认，管理员和排课员可在教务账号设置启用 Windows Hello。官网不处理登录凭据。入口或脚本改动后运行 `node build.mjs` 和 `node check-consultations.mjs`，复查三语桌面与手机页面。
 
+## AI 操控入口
+
+[通用入口](https://www.neoivyedu.com/mcp/) 按语言偏好进入 `fr/mcp/`、`en/mcp/` 或 `zh/mcp/`。全站导航和校务系统页也有对应入口。修改三语接入说明和示例时，编辑 `mcp/content.json` 和 `mcp/page.mjs`。页面仅提供公开地址与提示复制。登录、授权、敏感操作确认和撤销都由校务系统处理。不要向官网添加个人凭据或真实校务数据。
+
+运行 `node build.mjs`、`node check-consultations.mjs` 和 `node check-mcp.mjs`。在装有 Playwright 和 Edge 的开发环境中，可用 `node check-mcp.mjs --browser` 复查三语布局、手机菜单、复制与手动选中。该检查全部使用本机生成页面，不会登录学校或连接外部 AI 产品。
+
 ## 免费电话咨询
 
 首页、联系页和导航使用官网自己的三语预约页。Google 地图的预约按钮连接 [通用入口](https://www.neoivyedu.com/booking)，保留这个地址。选时、提交、确认、私人链接和隐私说明均在 www 完成。通用地址默认按地图入口计，旧收藏夹也可能使用此入口。

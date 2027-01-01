@@ -89,7 +89,7 @@ if(process.argv.includes('--browser')){
   try{
     const page = await browser.newPage({reducedMotion:'reduce'})
     const origin = 'https://school.test'
-    const routes = new Set(['site.js','site.css','mcp/mcp.css','mcp/mcp.js','portal.js','mcp/index.html'])
+    const routes = new Set(['site.js','site.css','mcp/mcp.css','mcp/mcp.js','portal.js','mcp/index.html','images/wordmark.png','images/seal.png'])
     for(const k of languages)for(const path of ['portal','mcp'])routes.add(k+'/'+path+'/index.html')
     const errors = []
     page.on('pageerror',error=>errors.push(error.message))
@@ -97,6 +97,7 @@ if(process.argv.includes('--browser')){
       const url = new URL(route.request().url())
       const path = url.pathname.slice(1)+(url.pathname.endsWith('/')?'index.html':'')
       if(url.origin!==origin||!routes.has(path)){errors.push(path);return route.abort()}
+      if(path.endsWith('.png'))return route.fulfill({contentType:'image/png',body:readFileSync(new URL(path,import.meta.url))})
       const type = path.endsWith('.js')?'text/javascript':path.endsWith('.css')?'text/css':'text/html'
       return route.fulfill({contentType:type+'; charset=utf-8',body:read(path)})
     })
@@ -106,6 +107,8 @@ if(process.argv.includes('--browser')){
     for(const k of languages){
       await page.goto(origin+'/mcp/?lang='+k)
       await page.waitForURL(origin+'/'+k+'/mcp/')
+      await page.locator('.brand img').evaluate(img=>img.decode())
+      assert.equal(await page.locator('.brand img').getAttribute('alt'),'NÉO-IVY ÉDUCATION')
       for(const width of [320,390,768,941,1151,1261,1440]){
         await page.setViewportSize({width,height:850})
         const overflow = await page.evaluate(()=>Math.max(

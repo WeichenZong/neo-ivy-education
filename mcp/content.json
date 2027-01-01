@@ -7,7 +7,7 @@
     "start": "Choisir mon assistant",
     "server": "Adresse du serveur MCP",
     "setup": "Message à donner à votre assistant",
-    "instruction": "Consulte les instructions et exemples de https://github.com/WeichenZong/neo-ivy-mcp pour configurer la connexion et installer la compétence si possible. Si cette application accepte MCP avec Streamable HTTP et OAuth DCR, aide-moi à connecter Néo-Ivy à {url}. Je me connecterai sur le site de l’école. Vérifie d’abord mes outils et mes droits avec school_overview et school_capabilities. Ne propose ni ne révèle d’actions ou de données financières hors de mes droits. En cas d’homonymes, de dictée ambiguë, de date imprécise ou de renseignement manquant, pose-moi la question. Attends mon accord explicite avant de soumettre une modification.",
+    "instruction": "Consulte les instructions et exemples de https://github.com/WeichenZong/neo-ivy-mcp pour configurer la connexion et installer la compétence si possible. Si cette application accepte MCP avec Streamable HTTP et OAuth DCR, aide-moi à connecter NÉO-IVY à {url}. Je me connecterai sur le site de l’école. Vérifie d’abord mes outils et mes droits avec school_overview et school_capabilities. Ne propose ni ne révèle d’actions ou de données financières hors de mes droits. En cas d’homonymes, de dictée ambiguë, de date imprécise ou de renseignement manquant, pose-moi la question. Attends mon accord explicite avant de soumettre une modification.",
     "copyURL": "Copier l’adresse",
     "copyPrompt": "Copier le message",
     "copied": "Copié",
@@ -16,10 +16,10 @@
     "compatibility": "L’accès dépend de la version, du forfait et des règles de votre organisation. Si l’option manque, utilisez le portail scolaire.",
     "products": {
       "chatgpt": "Dans les extensions de ChatGPT sur le Web, cherchez l’option pour ajouter un serveur MCP personnalisé. Collez l’adresse et choisissez OAuth. Votre organisation peut réserver cette étape à un administrateur.",
-      "codex": "Dans la configuration MCP de Codex, ajoutez Néo-Ivy comme serveur Streamable HTTP à l’adresse ci-dessus. Démarrez la connexion OAuth dans le navigateur.",
-      "claude": "Dans Connecteurs, ajoutez un connecteur personnalisé nommé Néo-Ivy. Collez l’adresse du serveur et choisissez OAuth. Dans une organisation, le propriétaire peut devoir ajouter le connecteur. Si on vous le demande, choisissez l’enregistrement automatique (DCR).",
+      "codex": "Dans la configuration MCP de Codex, ajoutez NÉO-IVY comme serveur Streamable HTTP à l’adresse ci-dessus. Démarrez la connexion OAuth dans le navigateur.",
+      "claude": "Dans Connecteurs, ajoutez un connecteur personnalisé nommé NÉO-IVY. Collez l’adresse du serveur et choisissez OAuth. Dans une organisation, le propriétaire peut devoir ajouter le connecteur. Si on vous le demande, choisissez l’enregistrement automatique (DCR).",
       "gemini": "Ces instructions concernent Gemini CLI. Dans les paramètres MCP, utilisez l’adresse comme httpUrl, puis suivez la connexion OAuth dans votre navigateur. L’application Gemini peut ne pas offrir cette option.",
-      "other": "Essayez uniquement si votre version accepte un serveur MCP distant personnalisé avec Streamable HTTP et OAuth. Sinon, ouvrez le portail scolaire. La compatibilité de ces applications avec Néo-Ivy reste à vérifier.",
+      "other": "Essayez uniquement si votre version accepte un serveur MCP distant personnalisé avec Streamable HTTP et OAuth. Sinon, ouvrez le portail scolaire. La compatibilité de ces applications avec NÉO-IVY reste à vérifier.",
       "geminiWeb": "Si vous y avez accès, ajoutez le serveur dans Settings → Connected Apps sur le site de Gemini. Google réserve actuellement cette option aux adultes aux États-Unis ayant un compte personnel en anglais. Vérifiez la disponibilité au Canada."
     },
     "official": "Guide officiel",
@@ -28,7 +28,7 @@
     "readOnly": "L’accès de base est en lecture seule. Accordez seulement les droits supplémentaires nécessaires. L’assistant peut recevoir les données autorisées et effectuer directement les opérations courantes permises.",
     "confirm": "Pour modifier un cours, des finances, un dossier personnel ou des droits d’accès, confirmez chaque demande sur le site de l’école. Vous pouvez révoquer l’accès en tout temps dans le portail scolaire.",
     "try": "Essayer en lecture seule",
-    "check": "Utilise school_overview pour vérifier ma connexion à Néo-Ivy. Résume mes droits sans afficher de renseignements personnels ni faire de modification.",
+    "check": "Utilise school_overview pour vérifier ma connexion à NÉO-IVY. Résume mes droits sans afficher de renseignements personnels ni faire de modification.",
     "schedule": "Utilise school_schedule pour me donner les dates et heures de mes cours de la semaine, à l’heure de Montréal. Omets les noms et les coordonnées. Ne modifie rien.",
     "project": "Projet public sur GitHub"
   },
@@ -40,7 +40,7 @@
     "start": "Choose my assistant",
     "server": "MCP server address",
     "setup": "Setup prompt for your assistant",
-    "instruction": "Follow the guide and examples at https://github.com/WeichenZong/neo-ivy-mcp to configure the connection and install the Skill if supported. If this app supports MCP with Streamable HTTP and OAuth DCR, help me connect Néo-Ivy at {url}. I’ll sign in on the school website myself. First check my tools and permissions with school_overview and school_capabilities. Never suggest or reveal actions or financial information outside my permissions. Ask me to clarify names that match multiple people, unclear speech or dates, and missing details. Wait for my explicit approval before submitting any change.",
+    "instruction": "Follow the guide and examples at https://github.com/WeichenZong/neo-ivy-mcp to configure the connection and install the Skill if supported. If this app supports MCP with Streamable HTTP and OAuth DCR, help me connect NÉO-IVY at {url}. I’ll sign in on the school website myself. First check my tools and permissions with school_overview and school_capabilities. Never suggest or reveal actions or financial information outside my permissions. Ask me to clarify names that match multiple people, unclear speech or dates, and missing details. Wait for my explicit approval before submitting any change.",
     "copyURL": "Copy address",
     "copyPrompt": "Copy prompt",
     "copied": "Copied",
@@ -49,10 +49,10 @@
     "compatibility": "Availability depends on your version, plan and workspace settings. If you don’t see the option, use the school portal.",
     "products": {
       "chatgpt": "On ChatGPT web, look in Plugins for the option to add a custom MCP server. Paste the address and choose OAuth. Your workspace may require an administrator to set this up.",
-      "codex": "In your Codex MCP configuration, add Néo-Ivy as a Streamable HTTP server using the address above. Start OAuth sign-in in your browser.",
-      "claude": "In Connectors, add a custom connector named Néo-Ivy. Paste the server address and choose OAuth. For a managed workspace, an owner may need to add it first. Choose automatic registration (DCR) if prompted.",
+      "codex": "In your Codex MCP configuration, add NÉO-IVY as a Streamable HTTP server using the address above. Start OAuth sign-in in your browser.",
+      "claude": "In Connectors, add a custom connector named NÉO-IVY. Paste the server address and choose OAuth. For a managed workspace, an owner may need to add it first. Choose automatic registration (DCR) if prompted.",
       "gemini": "These steps are for Gemini CLI. In its MCP settings, use the address as httpUrl and follow the browser’s OAuth sign-in flow. The Gemini app may not offer this option.",
-      "other": "Try this only if your version accepts custom remote MCP servers with Streamable HTTP and OAuth. Otherwise, use the school portal. Compatibility with Néo-Ivy has not been verified for these apps.",
+      "other": "Try this only if your version accepts custom remote MCP servers with Streamable HTTP and OAuth. Otherwise, use the school portal. Compatibility with NÉO-IVY has not been verified for these apps.",
       "geminiWeb": "Where available, add the server in Settings → Connected Apps on the Gemini website. Google currently limits this option to adults in the US with personal accounts in English. Check availability in Canada."
     },
     "official": "Official guide",
@@ -61,7 +61,7 @@
     "readOnly": "Basic access is read-only. Grant only the additional permissions you need. Your assistant may receive authorized data and carry out permitted routine actions directly.",
     "confirm": "Changes to classes, finances, personal records or permissions each need your confirmation on the school website. You can revoke access at any time in the school portal.",
     "try": "Try a read-only request",
-    "check": "Use school_overview to check my Néo-Ivy connection. Summarize my permissions without showing personal information or changing anything.",
+    "check": "Use school_overview to check my NÉO-IVY connection. Summarize my permissions without showing personal information or changing anything.",
     "schedule": "Use school_schedule to list my class dates and times for this week in Montréal time. Leave out names and contact details. Make no changes.",
     "project": "Public project on GitHub"
   },
@@ -73,7 +73,7 @@
     "start": "选择我的 AI 助手",
     "server": "MCP 服务器地址",
     "setup": "可发给 AI 助手的接入提示",
-    "instruction": "请参考 https://github.com/WeichenZong/neo-ivy-mcp 的说明和配置，能安装时请配置连接和适用的 Skill。如果当前应用支持远程 MCP（Streamable HTTP 和 OAuth DCR），请帮我连接 Néo-Ivy 的 {url}。我会自己在学校网页登录。连接后先用 school_overview 和 school_capabilities 核对账号可用的工具和权限。不要建议或透露我无权使用的操作和财务信息。遇到重名、语音听不清、日期不明确或信息缺失时，请先问我。提交任何变更前，须得到我的明确同意。",
+    "instruction": "请参考 https://github.com/WeichenZong/neo-ivy-mcp 的说明和配置，能安装时请配置连接和适用的 Skill。如果当前应用支持远程 MCP（Streamable HTTP 和 OAuth DCR），请帮我连接 NÉO-IVY 的 {url}。我会自己在学校网页登录。连接后先用 school_overview 和 school_capabilities 核对账号可用的工具和权限。不要建议或透露我无权使用的操作和财务信息。遇到重名、语音听不清、日期不明确或信息缺失时，请先问我。提交任何变更前，须得到我的明确同意。",
     "copyURL": "复制地址",
     "copyPrompt": "复制提示词",
     "copied": "已复制",
@@ -82,8 +82,8 @@
     "compatibility": "能否接入取决于应用版本、订阅方案和所在组织的设置。找不到入口时，可直接进入校务系统。",
     "products": {
       "chatgpt": "在 ChatGPT 网页版的插件（Plugins）中查找添加自定义 MCP 服务器的入口。粘贴上方地址，选择 OAuth。部分工作区需要由管理员添加。",
-      "codex": "在 Codex 的 MCP 配置中添加名为 Néo-Ivy 的 Streamable HTTP 服务器，填入上方地址，再通过浏览器进行 OAuth 登录。",
-      "claude": "在连接器（Connectors）中添加自定义连接器，名称填 Néo-Ivy，粘贴上方服务器地址并选择 OAuth。部分组织需要由所有者先添加。 如需选择注册方式，请选自动注册（DCR）。",
+      "codex": "在 Codex 的 MCP 配置中添加名为 NÉO-IVY 的 Streamable HTTP 服务器，填入上方地址，再通过浏览器进行 OAuth 登录。",
+      "claude": "在连接器（Connectors）中添加自定义连接器，名称填 NÉO-IVY，粘贴上方服务器地址并选择 OAuth。部分组织需要由所有者先添加。 如需选择注册方式，请选自动注册（DCR）。",
       "gemini": "此处指 Gemini CLI。在它的 MCP 配置中把上方地址填入 httpUrl，再按提示在浏览器中完成 OAuth 登录。普通 Gemini 应用未必提供此入口。",
       "other": "仅当你使用的版本支持自定义远程 MCP、Streamable HTTP 和 OAuth 时才可尝试。否则请进入校务系统。这两款应用与学校系统的兼容性尚未实测。",
       "geminiWeb": "符合条件时，在 Gemini 网页的 Settings → Connected Apps 中添加服务器。Google 目前将此入口限于美国的成年个人用户，需使用英语。加拿大用户请先核对可用性。"
@@ -94,7 +94,7 @@
     "readOnly": "基础授权只读。按需勾选额外权限后，AI 可以接收获准访问的数据，直接执行授权范围内的普通操作。",
     "confirm": "改课、财务、人员档案和权限等敏感变更，每一笔都要回学校网页确认。你可以随时在校务系统撤销授权。",
     "try": "先试一次只读查询",
-    "check": "请用 school_overview 检查我的 Néo-Ivy 连接，概括我能使用的权限。不要显示个人资料，也不要进行任何修改。",
+    "check": "请用 school_overview 检查我的 NÉO-IVY 连接，概括我能使用的权限。不要显示个人资料，也不要进行任何修改。",
     "schedule": "请用 school_schedule 按蒙特利尔时间列出我本周课表上的日期和时间。省略姓名和联系方式，不要进行任何修改。",
     "project": "在 GitHub 查看公开项目"
   }

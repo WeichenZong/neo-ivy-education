@@ -7,6 +7,18 @@ const styleVersion = version('site.css')
 const content = JSON.parse(fs.readFileSync(new URL('content.json',import.meta.url)));
 const config = JSON.parse(fs.readFileSync(new URL('contact.json',import.meta.url)));
 const base = 'https://' + fs.readFileSync('CNAME','utf8').trim();
+const school = 'NÉO-IVY ÉDUCATION'
+const seal = '/images/seal.png'
+const brandHead = (title,path) => `<title>${title}</title>
+<link rel="canonical" href="${base}/${path}">
+<link rel="icon" type="image/png" sizes="1001x1001" href="${seal}">
+<link rel="apple-touch-icon" sizes="1001x1001" href="${seal}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${title}">
+<meta property="og:url" content="${base}/${path}">
+<meta property="og:site_name" content="${school}">
+<meta property="og:image" content="${base}/images/stacked.png">
+<meta property="og:image:alt" content="${school}">`
 const names = {fr:'Français',en:'English',zh:'简体中文'};
 const entries = Object.entries(content);
 const urls = [...entries.map(([k])=>k+'/'),''];
@@ -33,7 +45,7 @@ function portal(k) {
   const [label, enter, install, intro] = portalText[k];
   const [windows, note] = pcText[k];
   return `<div class="wrap section portal">
-    <p class="eyebrow">NÉO-IVY Education</p>
+    <p class="eyebrow">${school}</p>
     <h1>${label}</h1>
     <p>${intro}</p>
     <div class="actions">
@@ -80,7 +92,7 @@ function header(k,type) {
   const d=content[k], h=page(k), a=actions[k]
   const languages=entries.map(([id,v])=>`<a data-lang="${id}" href="${page(id,type)}" lang="${v[0]}" hreflang="${v[0]}" aria-label="${names[id]}" ${id===k?'aria-current="true"':''}>${id==='zh'?'中':id.toUpperCase()}</a>`).join('')
   return `<header class="top"><div class="wrap mast">
-    <a class="brand" href="${h}" aria-label="Néo-Ivy Education · ${a[3]}">NÉO-IVY <i>Education</i></a>
+    <a class="brand" href="${h}" aria-label="${school} · ${a[3]}"><img src="/images/wordmark.png" width="1450" height="420" alt="${school}"></a>
     <nav id="main-nav"><a href="${h}#team">${d[8]}</a><a href="${h}#courses">${d[9]}</a>
       <a href="${page(k,'contact')}"${type==='contact'?' aria-current="page"':''}>${sectionNames[k].contact}</a>
       ${portalTab(k,h,type==='portal'||type==='mcp')}</nav>
@@ -93,21 +105,22 @@ function writePage(k,type,body,root=false){
   const d=content[k], booking=type==='booking', a=actions[k]
   const path=root?'':page(k,type).slice(1)
   const mcp=type==='mcp'
-  const title=(mcp?ai[k].label:type==='portal'?portalText[k][0]:booking?a[6]:type?sectionNames[k][type]:d[1])+' | Neo-IVY Education'
+  const title=(mcp?ai[k].label:type==='portal'?portalText[k][0]:booking?a[6]:type?sectionNames[k][type]:d[1])+' | '+school
   const description=mcp?ai[k].intro:booking?bookingText[k].slice(0,2).join('. '):type?title+' · '+config.address:d[3]+'. '+d[27].format+'. '+d[4]+' '+d[5]
   const variants=entries.map(([id,v])=>`<link rel="alternate" hreflang="${v[0]}" href="${base}${page(id,type)}">`).join('')
-  const info={'@context':'https://schema.org','@type':'EducationalOrganization',name:'Neo-IVY Education',url:base,address:config.address,areaServed:'Québec',description:d[5],telephone:config.phone}
+  const info={'@context':'https://schema.org','@type':'EducationalOrganization',name:school,logo:base+seal,url:base,address:config.address,areaServed:'Québec',description:d[5],telephone:config.phone}
   const html=`<!doctype html>
 <html lang="${d[0]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${title}</title><meta name="description" content="${description}"><meta name="referrer" content="no-referrer">
-<link rel="canonical" href="${base}/${path}">${variants}${!type||booking||mcp?`<link rel="alternate" hreflang="x-default" href="${base}/${type?type+'/':''}">`:''}
+${brandHead(title,path)}
+<meta name="description" content="${description}"><meta name="referrer" content="no-referrer">
+${variants}${!type||booking||mcp?`<link rel="alternate" hreflang="x-default" href="${base}/${type?type+'/':''}">`:''}
 <link rel="stylesheet" href="/site.css?v=${styleVersion}"><script src="/site.js?v=${siteScriptVersion}" defer></script>
 ${!type?`<script type="application/ld+json">${JSON.stringify(info)}</script>`:''}
 ${pageResources(type)}
 </head><body data-entry="${root?'root':'language'}" data-language="${k}" data-page="${type || 'home'}">
 ${header(k,type)}
 <main id="top">${body}</main>
-<footer><div class="wrap foot"><span>NÉO-IVY Education · Québec</span>${phone}${mail}<a href="${page(k,'contact')}">${d[10]} ${arrow}</a></div></footer>
+<footer><div class="wrap foot"><span><img src="${seal}" width="42" height="42" loading="lazy" alt="">${school} · Québec</span>${phone}${mail}<a href="${page(k,'contact')}">${d[10]} ${arrow}</a></div></footer>
 </body></html>`
   if(path)fs.mkdirSync(path,{recursive:true})
   fs.writeFileSync(path+'index.html',html)
@@ -165,12 +178,14 @@ for (const [k,d] of entries) {
  writePage(k,'booking',booking(k))
 }
 fs.writeFileSync('booking/index.html',`<!doctype html><html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Consultation · Néo-Ivy Education</title><link rel="canonical" href="${base}/booking/"><link rel="stylesheet" href="/site.css?v=${styleVersion}"><script src="/site.js?v=${siteScriptVersion}" defer></script></head>
-<body data-entry="booking"><main class="wrap section"><h1>NÉO-IVY Education</h1><div class="actions">${entries.map(([k])=>`<a class="btn" href="${page(k,'booking')}?from=maps">${actions[k][6]}</a>`).join('')}</div>${phone}</main></body></html>`)
+${brandHead('Consultation · '+school,'booking/')}
+<link rel="stylesheet" href="/site.css?v=${styleVersion}"><script src="/site.js?v=${siteScriptVersion}" defer></script></head>
+<body data-entry="booking"><main class="wrap section"><h1>${school}</h1><div class="actions">${entries.map(([k])=>`<a class="btn" href="${page(k,'booking')}?from=maps">${actions[k][6]}</a>`).join('')}</div>${phone}</main></body></html>`)
 fs.writeFileSync('mcp/index.html',`<!doctype html><html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Portail IA · Néo-Ivy Education</title><meta name="referrer" content="no-referrer"><link rel="canonical" href="${base}/mcp/">
+${brandHead('Portail IA · '+school,'mcp/')}
+<meta name="referrer" content="no-referrer">
 ${entries.map(([k,d])=>`<link rel="alternate" hreflang="${d[0]}" href="${base}${page(k,'mcp')}">`).join('')}<link rel="alternate" hreflang="x-default" href="${base}/mcp/">
 <link rel="stylesheet" href="/site.css?v=${styleVersion}"><script src="/site.js?v=${siteScriptVersion}" defer></script></head>
-<body data-entry="mcp"><main class="wrap section"><h1>NÉO-IVY Education · MCP</h1><div class="actions">${entries.map(([k,d])=>`<a class="btn" lang="${d[0]}" href="${page(k,'mcp')}">${names[k]}</a>`).join('')}</div></main></body></html>`)
+<body data-entry="mcp"><main class="wrap section"><h1>${school} · MCP</h1><div class="actions">${entries.map(([k,d])=>`<a class="btn" lang="${d[0]}" href="${page(k,'mcp')}">${names[k]}</a>`).join('')}</div></main></body></html>`)
 fs.writeFileSync('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+[...urls,...sectionPaths,'booking/','mcp/'].map(p=>'<url><loc>'+base+'/'+p+'</loc></url>').join('')+'</urlset>')
 fs.writeFileSync('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n')

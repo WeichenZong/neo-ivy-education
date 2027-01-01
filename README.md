@@ -1,4 +1,4 @@
-# Neo-IVY Education 官网
+# NÉO-IVY ÉDUCATION 官网
 
 直接发布仓库根目录即可。访问者的浏览器只需要 HTML、CSS 和 JavaScript。
 
@@ -7,6 +7,8 @@
 每次官网更新都要自动完成 GitHub 同步和上线核验。将本次全部相关改动提交到 `Main`，推送触发 GitHub Pages 发布后，按完整提交号跟踪 [GitHub Actions](https://github.com/WeichenZong/neo-ivy-education/actions) 的构建、部署和适用测试，失败则排查、修复并复验直至全部通过。核对正式页面与远端提交，确认没有漏掉文件，附上运行链接。跨站改动分别在对应仓库同步并检查。具体步骤见[开发指引](AGENTS.md)。
 
 ## 预览与维护
+
+校名按圆形校徽写作 NÉO-IVY ÉDUCATION，简称 NÉO-IVY。三语页面共用 `build.mjs` 中的校名和学校提供的原图。页眉使用 [横版字标](images/wordmark.png)，页脚、网站图标和机构资料使用 [圆形校徽](images/seal.png)，分享预览使用 [竖版字标](images/stacked.png)。生成网页后，运行 `node check-brand.mjs` 检查站点地图中的全部页面。
 
 在仓库根目录运行 `python -m http.server 8000`，打开 http://localhost:8000/。三语入口分别为 `fr/`、`en/` 和 `zh/`。请从服务器根路径访问相应页面。
 

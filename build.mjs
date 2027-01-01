@@ -83,8 +83,7 @@ function header(k,type) {
     <a class="brand" href="${h}" aria-label="Néo-Ivy Education · ${a[3]}">NÉO-IVY <i>Education</i></a>
     <nav id="main-nav"><a href="${h}#team">${d[8]}</a><a href="${h}#courses">${d[9]}</a>
       <a href="${page(k,'contact')}"${type==='contact'?' aria-current="page"':''}>${sectionNames[k].contact}</a>
-      ${portalTab(k,h,type==='portal')}
-      <a class="ai-tab" href="${page(k,'mcp')}"${type==='mcp'?' aria-current="page"':''}>${ai[k].nav}</a></nav>
+      ${portalTab(k,h,type==='portal'||type==='mcp')}</nav>
     <div class="langs">${languages}</div>
     <a href="${page(k,'booking')}" class="btn primary top-book"${type==='booking'?' aria-current="page"':''}>${a[1]}${arrow}</a>
     <button type="button" class="hamburger" aria-label="${a[2]}" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>

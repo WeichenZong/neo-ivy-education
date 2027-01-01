@@ -26,7 +26,10 @@ for(const path of ['mcp/',...languages.map(k=>k+'/mcp/')]){
 for(const k of languages){
   for(const section of ['','contact/','booking/','portal/','mcp/']){
     const html = read(k+'/'+section+'index.html')
-    assert(html.includes(`class="ai-tab" href="/${k}/mcp/"`))
+    const menu = html.match(/<nav id="main-nav">([\s\S]*?)<\/nav>/)?.[1]
+    assert(menu?.includes('href="/'+k+'/portal/"'))
+    assert(!menu.includes('/mcp/')&&!html.includes('class="ai-tab"'))
+    if(!['portal/','mcp/'].includes(section))assert(!html.includes('href="/'+k+'/mcp/"'))
     if(section==='portal/')assert(html.includes(`class="btn" href="/${k}/mcp/"`))
     if(section!=='mcp/')assert(!html.includes(server))
   }
@@ -68,7 +71,7 @@ for(const k of languages){
     assert.equal(feedback.textContent,t.manual)
   }
 }
-assert(read('index.html').includes('class="ai-tab" href="/fr/mcp/"'))
+assert(!read('index.html').includes('/mcp/'))
 for(const [search,saved,expected] of [['?lang=zh&url=elsewhere','fr','zh'],['','en','en'],['?lang=bad','','fr']]){
   const urls = []
   runInNewContext(site,{
@@ -114,9 +117,10 @@ if(process.argv.includes('--browser')){
         assert(overflow<=1,`${k} width ${width} overflow ${overflow}px`)
         if(width===390){
           await page.click('.hamburger')
-          assert(await page.locator('.ai-tab').isVisible())
+          assert.equal(await page.locator('nav [href$="/mcp/"]').count(),0)
+          assert(await page.locator('nav [href$="/portal/"]').isVisible())
           await page.keyboard.press('Escape')
-          assert(!await page.locator('.ai-tab').isVisible())
+          assert(!await page.locator('nav [href$="/portal/"]').isVisible())
         }
         for(const button of await page.locator('[data-copy]').all()){
           await button.click()
@@ -136,10 +140,12 @@ if(process.argv.includes('--browser')){
       assert.equal(page.url(),origin+'/'+k+'/mcp/')
       await page.setViewportSize({width:720,height:320})
       await page.click('.hamburger')
-      await page.locator('.ai-tab').scrollIntoViewIfNeeded()
-      const link = await page.locator('.ai-tab').boundingBox()
-      assert(link && link.y>=0 && link.y+link.height<=320,'AI link must fit the landscape menu')
-      await page.keyboard.press('Escape')
+      await page.locator('nav [href$="/portal/"]').scrollIntoViewIfNeeded()
+      const link = await page.locator('nav [href$="/portal/"]').boundingBox()
+      assert(link && link.y>=0 && link.y+link.height<=320,'Portal link must fit the landscape menu')
+      await page.click('nav [href$="/portal/"]')
+      await page.click('.portal a[href$="/mcp/"]')
+      assert.equal(page.url(),origin+'/'+k+'/mcp/')
     }
     assert.deepEqual(errors,[])
     console.log('PASS | three languages, seven screen widths, working copy, mobile navigation, consent guides and portal links')

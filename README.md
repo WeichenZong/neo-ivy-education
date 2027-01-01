@@ -18,7 +18,7 @@
 
 ## AI 操控入口
 
-[通用入口](https://www.neoivyedu.com/mcp/) 按语言偏好进入 `fr/mcp/`、`en/mcp/` 或 `zh/mcp/`。全站导航和校务系统页也有对应入口。修改三语接入说明和示例时，编辑 `mcp/content.json` 和 `mcp/page.mjs`。页面仅提供公开地址与提示复制。登录、授权、敏感操作确认和撤销都由校务系统处理。不要向官网添加个人凭据或真实校务数据。
+[通用入口](https://www.neoivyedu.com/mcp/) 按语言偏好进入 `fr/mcp/`、`en/mcp/` 或 `zh/mcp/`。从顶部导航进入校务系统页后，可在页面内连接 AI 助手。修改三语接入说明和示例时，编辑 `mcp/content.json` 和 `mcp/page.mjs`。页面仅提供公开地址与提示复制。登录、授权、敏感操作确认和撤销都由校务系统处理。不要向官网添加个人凭据或真实校务数据。
 
 运行 `node build.mjs`、`node check-consultations.mjs` 和 `node check-mcp.mjs`。在装有 Playwright 和 Edge 的开发环境中，可用 `node check-mcp.mjs --browser` 复查三语布局、手机菜单、复制与手动选中。该检查全部使用本机生成页面，不会登录学校或连接外部 AI 产品。
 

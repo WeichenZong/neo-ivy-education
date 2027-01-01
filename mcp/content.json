@@ -1,6 +1,5 @@
 {
   "fr": {
-    "nav": "Accès IA",
     "portal": "Connecter mon assistant IA",
     "label": "Portail IA",
     "title": "Votre horaire dans votre assistant IA",
@@ -34,7 +33,6 @@
     "project": "Projet public sur GitHub"
   },
   "en": {
-    "nav": "AI access",
     "portal": "Connect my AI assistant",
     "label": "AI portal",
     "title": "Check your schedule with an AI assistant",
@@ -68,7 +66,6 @@
     "project": "Public project on GitHub"
   },
   "zh": {
-    "nav": "AI 操控",
     "portal": "连接我的 AI 助手",
     "label": "AI 操控 Portal",
     "title": "用 AI 查课表，管理校务",
